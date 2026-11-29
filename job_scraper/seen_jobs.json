@@ -6278,6 +6278,47 @@
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
+    },
+    "4488150015": {
+      "title": "Software Engineer II - Python - CIBT",
+      "company": "JPMorganChase",
+      "location": "Greater Buenos Aires",
+      "url": "https://ar.linkedin.com/jobs/view/software-engineer-ii-python-cibt-at-jpmorganchase-4488150015",
+      "date": "2026-11-28",
+      "first_seen": "2026-11-29T18:50:45.013227+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Generative AI & LLMs",
+        "FastAPI & Python",
+        "Frontend (React/TypeScript)",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4480555597": {
+      "title": "Senior Machine Learning Engineer",
+      "company": "Nu Colombia",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/senior-machine-learning-engineer-at-nu-colombia-4480555597",
+      "date": "2026-11-29",
+      "first_seen": "2026-11-29T18:50:45.013227+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Flujos Agénticos / Multi-Agent",
+        "Generative AI & LLMs",
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -12652,6 +12693,47 @@
       "matched_skills": [
         "FastAPI & Python",
         "Cloud AWS & DevOps"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4488150015": {
+      "title": "Software Engineer II - Python - CIBT",
+      "company": "JPMorganChase",
+      "location": "Greater Buenos Aires",
+      "url": "https://ar.linkedin.com/jobs/view/software-engineer-ii-python-cibt-at-jpmorganchase-4488150015",
+      "date": "2026-11-28",
+      "first_seen": "2026-11-29T18:50:45.013227+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Generative AI & LLMs",
+        "FastAPI & Python",
+        "Frontend (React/TypeScript)",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4480555597": {
+      "title": "Senior Machine Learning Engineer",
+      "company": "Nu Colombia",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/senior-machine-learning-engineer-at-nu-colombia-4480555597",
+      "date": "2026-11-29",
+      "first_seen": "2026-11-29T18:50:45.013227+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Flujos Agénticos / Multi-Agent",
+        "Generative AI & LLMs",
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
