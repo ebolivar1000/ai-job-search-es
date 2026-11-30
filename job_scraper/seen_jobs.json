@@ -6334,41 +6334,6 @@
       ],
       "portal": "Get on Board",
       "profile": "agentic"
-    },
-    "4315855270": {
-      "title": "Agentic AI Engineer",
-      "company": "MANGO",
-      "location": "Palau-solità i Plegamans, Catalonia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/agentic-ai-engineer-at-mango-4315855270",
-      "date": "2026-11-26",
-      "first_seen": "2026-11-30T14:16:34.513307+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Flujos Agénticos / Multi-Agent",
-        "Generative AI & LLMs",
-        "FastAPI & Python",
-        "Cloud AWS & DevOps"
-      ],
-      "portal": "LinkedIn",
-      "profile": "agentic"
-    },
-    "4493455765": {
-      "title": "AI Engineer I",
-      "company": "Rappi",
-      "location": "Bogota, D.C., Capital District, Colombia",
-      "url": "https://co.linkedin.com/jobs/view/ai-engineer-i-at-rappi-4493455765",
-      "date": "2026-11-25",
-      "first_seen": "2026-11-30T14:16:34.513307+00:00",
-      "status": "new",
-      "fit": "alto",
-      "fit_score": 75,
-      "matched_skills": [
-        "Bases de Datos & SQL"
-      ],
-      "portal": "LinkedIn",
-      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -12801,41 +12766,6 @@
         "Cloud AWS & DevOps"
       ],
       "portal": "Get on Board",
-      "profile": "agentic"
-    },
-    "4315855270": {
-      "title": "Agentic AI Engineer",
-      "company": "MANGO",
-      "location": "Palau-solità i Plegamans, Catalonia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/agentic-ai-engineer-at-mango-4315855270",
-      "date": "2026-11-26",
-      "first_seen": "2026-11-30T14:16:34.513307+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Flujos Agénticos / Multi-Agent",
-        "Generative AI & LLMs",
-        "FastAPI & Python",
-        "Cloud AWS & DevOps"
-      ],
-      "portal": "LinkedIn",
-      "profile": "agentic"
-    },
-    "4493455765": {
-      "title": "AI Engineer I",
-      "company": "Rappi",
-      "location": "Bogota, D.C., Capital District, Colombia",
-      "url": "https://co.linkedin.com/jobs/view/ai-engineer-i-at-rappi-4493455765",
-      "date": "2026-11-25",
-      "first_seen": "2026-11-30T14:16:34.513307+00:00",
-      "status": "new",
-      "fit": "alto",
-      "fit_score": 75,
-      "matched_skills": [
-        "Bases de Datos & SQL"
-      ],
-      "portal": "LinkedIn",
       "profile": "agentic"
     }
   }

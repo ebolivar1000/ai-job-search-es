@@ -86,16 +86,25 @@ DISQUALIFIED_MODALITY_PATTERNS = [
     r"\bhybrid\s+(?:work|model|role|position|setup|environment)\b",
     r"\bhybrid\s+\d+[\-\s]?\d*\s*(?:days?|times?|veces|d[ií]as)\b",
     r"\b\d+[\-\s]?\d*\s*(?:days?|d[ií]as|veces|times?)\s*(?:a\s+la\s+semana|por\s+semana|per\s+week|\/week)\s*(?:en\s+la\s+oficina|in\s+the\s+office|en\s+oficina|in\s+office|presencial|h[ií]brid[oa]|hybrid)?\b",
+    r"\b(?:teletrabajo|remoto|home[- ]?office)\s+(?:en\s+un\s+|de\s+un\s+|al\s+|del\s+)?([1-9][0-9]?%)(?!\d)",
+    r"(?<!\d)([1-9][0-9]?%)\s*(?:de\s+)?(?:teletrabajo|remoto|home[- ]?office)\b",
+    r"\bposibilidad\s+de\s+teletrabajo\b",
+    r"\bteletrabajo\s+parcial\b",
+    r"\btrabajo\s+mixto\b",
+    r"\bmodalidad\s+mixta\b",
+    r"\bsemi[- ]?remot[oa]\b",
 
     # Presencial / On-site patterns (Spanish & English)
     r"\b(presencial(?:es)?|on[- ]?site|in[- ]?person)\b",
     r"\bmodalidad\s+presencial\b",
     r"\btrabajo\s+presencial\b",
-    r"\ben\s+oficina(?:s)?\b",
+    r"\ben\s+(?:la\s+|las\s+)?oficina(?:s)?\b",
     r"\bir\s+a\s+la\s+oficina\b",
     r"\basistir\s+a\s+la\s+oficina\b",
     r"\bacudir\s+a\s+la\s+oficina\b",
     r"\bvisitar\s+la\s+oficina\b",
+    r"\basistencia\s+a\s+la\s+oficina\b",
+    r"\binstalaciones\s+de\s+la\s+(?:central|empresa|sede|oficina)\b",
     r"\boffice[- ]based\b",
     r"\bwork\s+from\s+office\b",
 ]
@@ -103,7 +112,7 @@ DISQUALIFIED_MODALITY_PATTERNS = [
 COMPILED_MODALITY_DISQUALIFIED = re.compile("|".join(DISQUALIFIED_MODALITY_PATTERNS), re.IGNORECASE)
 
 MODALITY_NEGATION = re.compile(
-    r"\b(no|not|nada|cero|sin|100%\s+remoto,\s*no|100%\s+remoto\s+sin)\s+(?:es\s+|d[ií]as\s+)?(h[ií]brid[oa]s?|presencial(?:es)?|hybrid|on[- ]?site|en\s+oficina)\b",
+    r"\b(no|not|nada|cero|sin|100%\s+remoto,\s*no|100%\s+remoto\s+sin)\s+(?:es\s+|d[ií]as\s+)?(h[ií]brid[oa]s?|presencial(?:es)?|hybrid|on[- ]?site|en\s+(?:la\s+)?oficina)\b",
     re.IGNORECASE
 )
 
@@ -190,18 +199,14 @@ def is_text_in_english(text: str) -> tuple[bool, str]:
 # Explicit English patterns to disqualify: "english", "advanced english", "intermediate english", etc.
 EXPLICIT_ENGLISH_PATTERNS = [
     r"\benglish\b",
-    r"\badvanced\s+english\b",
-    r"\bintermediate\s+english\b",
-    r"\bfluent\s+english\b",
-    r"\bconversational\s+english\b",
-    r"\bstrong\s+english\b",
-    r"\bwritten\s+english\b",
-    r"\bspoken\s+english\b",
-    r"\benglish\s*[:\-–—]?\s*(?:b1|b2|c1|c2|advanced|fluent|intermediate)\b",
+    r"\b(?:nivel\s+(?:de\s+)?)?ingl[eé]s\s*[:\-–—]?\s*(?:[a-záéíóúñ]+[- /])*(?:intermedio|avanzado|alto|fluido|conversacional|profesional|c1|c2|b2|b1|b[aá]sico[- /]intermedio|biling[uü]e|excluyente|obligatorio|mandatorio|indispensable)\b",
+    r"\b(?:[a-záéíóúñ]+[- /])*(?:intermedio|avanzado|alto|fluido|conversacional|profesional|biling[uü]e)\s+(?:en\s+|de\s+)?ingl[eé]s\b",
+    r"\b(?:conocimiento|dominio|manejo|fluidez)\s+(?:del\s+|de\s+)?ingl[eé]s\b",
+    r"\bbuen\s+nivel\s+de\s+ingl[eé]s\b",
+    r"\bstrong\s+(?:written|spoken)?\s*english\b",
+    r"\benglish\s*[:\-–—]?\s*(?:[a-z]+[- /])*(?:b1|b2|c1|c2|advanced|fluent|intermediate|strong|high|proficient)\b",
     r"\b(?:c1|c2)\s*(?:english|ingl[eé]s)\b",
-    r"\bingl[eé]s\s*(?:intermedio|avanzado|fluido|conversacional|b1|b2|c1|c2|excluyente|obligatorio|mandatorio|indispensable)\b",
-    r"\b(?:intermedio|avanzado|fluido|conversacional|b1|b2|c1|c2|excluyente|obligatorio|mandatorio|indispensable)\s+en\s+ingl[eé]s\b",
-    r"\bnivel\s+de\s+ingl[eé]s\s*[:\-–—]?\s*(?:intermedio|avanzado|fluido|conversacional|b1|b2|c1|c2|excluyente)\b",
+    r"\b(?:b1|b2)\s*(?:english|ingl[eé]s)\b",
     r"\b(bilingual|biling[uü]e)\b",
     r"\b(c1|c2)\s*(level|nivel)?\b",
     r"\b(b1|b2)\s*(level|nivel)\b",
