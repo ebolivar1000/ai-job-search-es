@@ -6334,6 +6334,43 @@
       ],
       "portal": "Get on Board",
       "profile": "agentic"
+    },
+    "gob_data-engineer-arkho-remote-0384": {
+      "title": "Data Engineer",
+      "company": "ARKHO",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/data-engineer-arkho-remote-0384",
+      "date": "2026-11-30",
+      "first_seen": "2026-11-30T23:31:47.955908+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "Get on Board",
+      "profile": "sde"
+    },
+    "gob_administrador-a-de-adobe-commerce-con-enfoque-en-ai-enableme-improving-remote": {
+      "title": "Administrador/a de Adobe Commerce con AI Enablement",
+      "company": "Improving",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/administrador-a-de-adobe-commerce-con-enfoque-en-ai-enableme-improving-remote",
+      "date": "2026-11-30",
+      "first_seen": "2026-11-30T23:33:05.928405+00:00",
+      "status": "new",
+      "fit": "bueno",
+      "fit_score": 50,
+      "matched_skills": [
+        "Bases de Datos & SQL"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -10771,6 +10808,27 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "gob_data-engineer-arkho-remote-0384": {
+      "title": "Data Engineer",
+      "company": "ARKHO",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/data-engineer-arkho-remote-0384",
+      "date": "2026-11-30",
+      "first_seen": "2026-11-30T23:31:47.955908+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "Get on Board",
+      "profile": "sde"
     }
   },
   "seen_agentic": {
@@ -12764,6 +12822,22 @@
         "Generative AI & LLMs",
         "FastAPI & Python",
         "Cloud AWS & DevOps"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "gob_administrador-a-de-adobe-commerce-con-enfoque-en-ai-enableme-improving-remote": {
+      "title": "Administrador/a de Adobe Commerce con AI Enablement",
+      "company": "Improving",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/administrador-a-de-adobe-commerce-con-enfoque-en-ai-enableme-improving-remote",
+      "date": "2026-11-30",
+      "first_seen": "2026-11-30T23:33:05.928405+00:00",
+      "status": "new",
+      "fit": "bueno",
+      "fit_score": 50,
+      "matched_skills": [
+        "Bases de Datos & SQL"
       ],
       "portal": "Get on Board",
       "profile": "agentic"
