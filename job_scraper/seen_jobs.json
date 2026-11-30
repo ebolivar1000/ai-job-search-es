@@ -1380,36 +1380,12 @@
       "portal": "LinkedIn",
       "source": "cli"
     },
-    "4482206261": {
-      "title": "Data Engineer - Big Query - EY GDS Spain - Hybrid",
-      "company": "Universia España",
-      "location": "Málaga, Andalusia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/data-engineer-big-query-ey-gds-spain-hybrid-at-universia-espa%C3%B1a-4482206261",
-      "date": "2026-11-02",
-      "first_seen": "2026-11-06T13:02:40.363972+00:00",
-      "status": "new",
-      "fit": "high",
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
     "4487020980": {
       "title": "Data Engineer",
       "company": "IXEN",
       "location": "Madrid, Community of Madrid, Spain",
       "url": "https://es.linkedin.com/jobs/view/data-engineer-at-ixen-4487020980",
       "date": "2026-11-03",
-      "first_seen": "2026-11-06T13:02:40.363972+00:00",
-      "status": "new",
-      "fit": "high",
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
-    "4485092000": {
-      "title": "Hibrido BCN - Senior Data Engineer",
-      "company": "Capitole",
-      "location": "Greater Barcelona Metropolitan Area",
-      "url": "https://es.linkedin.com/jobs/view/hibrido-bcn-senior-data-engineer-at-capitole-4485092000",
-      "date": "2026-11-04",
       "first_seen": "2026-11-06T13:02:40.363972+00:00",
       "status": "new",
       "fit": "high",
@@ -2821,23 +2797,6 @@
       "portal": "LinkedIn",
       "source": "cli"
     },
-    "4484127981": {
-      "title": "Forward Deployed Engineer, Generative AI, Google Cloud (Spanish, English)",
-      "company": "Google",
-      "location": "Buenos Aires, Buenos Aires Province, Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/forward-deployed-engineer-generative-ai-google-cloud-spanish-english-at-google-4484127981",
-      "date": "2026-11-19",
-      "first_seen": "2026-11-23T11:40:10.819164+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 85,
-      "matched_skills": [
-        "Python",
-        "ETL / Pipelines"
-      ],
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
     "4465772866": {
       "title": "Senior AI Developer",
       "company": "The Ritz-Carlton Yacht Collection",
@@ -3030,26 +2989,6 @@
         "Airflow",
         "Spark / PySpark",
         "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer",
-        "Big Data"
-      ],
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
-    "4481868789": {
-      "title": "Data Engineer - Big Query - EY GDS Spain - Hybrid",
-      "company": "EY",
-      "location": "Málaga, Andalusia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/data-engineer-big-query-ey-gds-spain-hybrid-at-ey-4481868789",
-      "date": "2026-11-17",
-      "first_seen": "2026-11-23T11:40:10.819164+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Spark / PySpark",
         "ETL / Pipelines",
         "SQL / Relacional",
         "Data Engineer",
@@ -3556,6 +3495,497 @@
       "portal": "LinkedIn",
       "profile": "sde"
     },
+    "4492872372": {
+      "title": "Desarrollador de Productos de Datos (SR)",
+      "company": "Talent Connect",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/desarrollador-de-productos-de-datos-sr-at-talent-connect-4492872372",
+      "date": "2026-11-21",
+      "first_seen": "2026-11-23T22:10:23.159905+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "ETL / Pipelines",
+        "Data Warehouse",
+        "Informatica / PowerCenter",
+        "SQL / Relacional",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4492908526": {
+      "title": "Ingeniero de Datos Senior",
+      "company": "Aszendit Tech",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-de-datos-senior-at-aszendit-tech-4492908526",
+      "date": "2026-11-20",
+      "first_seen": "2026-11-23T22:10:23.159905+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4493049245": {
+      "title": "Desarrollador de datos",
+      "company": "Sofre Digital SA",
+      "location": "Greater Buenos Aires",
+      "url": "https://ar.linkedin.com/jobs/view/desarrollador-de-datos-at-sofre-digital-sa-4493049245",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "alto",
+      "fit_score": 65,
+      "matched_skills": [
+        "Data Warehouse",
+        "SQL / Relacional",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494384773": {
+      "title": "Desarrollador de Productos de Datos (SR)- IICS- Teradata",
+      "company": "Rocket Stars",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/desarrollador-de-productos-de-datos-sr-iics-teradata-at-rocket-stars-4494384773",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "ETL / Pipelines",
+        "Informatica / PowerCenter",
+        "SQL / Relacional",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4493042693": {
+      "title": "Ingeniero de datos",
+      "company": "Adecco",
+      "location": "Gobernador Crespo, Santa Fe, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/ingeniero-de-datos-at-adecco-4493042693",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494301036": {
+      "title": "Analytics Engineer",
+      "company": "NexusLeap",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/analytics-engineer-at-nexusleap-4494301036",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Airflow",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Analytics Engineer",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4476512692": {
+      "title": "Ingeniero/a de Datos - Córdoba",
+      "company": "Holcim Argentina",
+      "location": "Cordoba, Córdoba, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/ingeniero-a-de-datos-c%C3%B3rdoba-at-holcim-argentina-4476512692",
+      "date": "2026-11-18",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Airflow",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494399200": {
+      "title": "Azure Data Engineer - Ica/Chimbote/Pasco",
+      "company": "NTT DATA Europe & Latam",
+      "location": "Trujillo, La Libertad, Peru",
+      "url": "https://pe.linkedin.com/jobs/view/azure-data-engineer-ica-chimbote-pasco-at-ntt-data-europe-latam-4494399200",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4492969692": {
+      "title": "Data Engineer (Azure Databricks + Python) - Remote Work | REF#294137",
+      "company": "BairesDev",
+      "location": "Guayas, Ecuador",
+      "url": "https://ec.linkedin.com/jobs/view/data-engineer-azure-databricks-%2B-python-remote-work-ref%23294137-at-bairesdev-4492969692",
+      "date": "2026-11-20",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 95,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494418154": {
+      "title": "Data Engineer AWS",
+      "company": "AVOS Tech | Chile",
+      "location": "Las Condes, Santiago Metropolitan Region, Chile",
+      "url": "https://cl.linkedin.com/jobs/view/data-engineer-aws-at-avos-tech-chile-4494418154",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "AWS / Cloud",
+        "Airflow",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4493021627": {
+      "title": "Data Engineer | Databricks & AWS",
+      "company": "SEREM Consultoría Empresarial",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-databricks-aws-at-serem-consultor%C3%ADa-empresarial-4493021627",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "AWS / Cloud",
+        "ETL / Pipelines",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494125745": {
+      "title": "Data Engineer (Python / PySpark)",
+      "company": "Arelance",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-python-pyspark-at-arelance-4494125745",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494084393": {
+      "title": "Senior Data Engineer (Snowflake, DBT & Python)",
+      "company": "Capgemini Engineering",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/senior-data-engineer-snowflake-dbt-python-at-capgemini-engineering-4494084393",
+      "date": "2026-11-23",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "Data Warehouse",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4481037549": {
+      "title": "Data Engineer Sr.",
+      "company": "Stefanini LATAM",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/data-engineer-sr-at-stefanini-latam-4481037549",
+      "date": "2026-11-19",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Data Engineer",
+        "BI / Reporting",
+        "Big Data"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4492995703": {
+      "title": "Senior Data Engineer",
+      "company": "Qubika",
+      "location": "Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/senior-data-engineer-at-qubika-4492995703",
+      "date": "2026-11-20",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4414690382": {
+      "title": "Senior Data Engineer",
+      "company": "Salesforce",
+      "location": "Mexico City, Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/senior-data-engineer-at-salesforce-4414690382",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-24T20:45:55.499454+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Airflow",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494929581": {
+      "title": "Senior Data Engineer | Databricks Experience",
+      "company": "SunnyData",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/senior-data-engineer-databricks-experience-at-sunnydata-4494929581",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4493055779": {
+      "title": "Ingeniero/a de Datos",
+      "company": "ThinkBig HR - Recruiting experto",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/ingeniero-a-de-datos-at-thinkbig-hr-recruiting-experto-4493055779",
+      "date": "2026-11-24",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Airflow",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4493440967": {
+      "title": "Ingeniero/a de Datos",
+      "company": "Grupo Consultores de Empresas",
+      "location": "Santa Fe, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/ingeniero-a-de-datos-at-grupo-consultores-de-empresas-4493440967",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4492713823": {
+      "title": "Senior Data Engineer",
+      "company": "Pyramid Consulting, Inc",
+      "location": "Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/senior-data-engineer-at-pyramid-consulting-inc-4492713823",
+      "date": "2026-11-19",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "ETL / Pipelines",
+        "Data Warehouse",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4469088000": {
+      "title": "Analytics Engineer",
+      "company": "Epiroc",
+      "location": "Santiago, Santiago Metropolitan Region, Chile",
+      "url": "https://cl.linkedin.com/jobs/view/analytics-engineer-at-epiroc-4469088000",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Analytics Engineer",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494922504": {
+      "title": "Data Engineer | Informatica PowerCenter, IDMC y SQL",
+      "company": "NTT DATA Europe & Latam",
+      "location": "Trujillo, La Libertad, Peru",
+      "url": "https://pe.linkedin.com/jobs/view/data-engineer-informatica-powercenter-idmc-y-sql-at-ntt-data-europe-latam-4494922504",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "AWS / Cloud",
+        "ETL / Pipelines",
+        "Informatica / PowerCenter",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4493421018": {
+      "title": "Senior Databricks Engineer",
+      "company": "Tenth Revolution Group",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/senior-databricks-engineer-at-tenth-revolution-group-4493421018",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "ETL / Pipelines",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4494922911": {
+      "title": "Ingeniero de Datos (Remoto)(Exp en Banca) K526",
+      "company": "Keppri",
+      "location": "Medellín, Antioquia, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/ingeniero-de-datos-remoto-exp-en-banca-k526-at-keppri-4494922911",
+      "date": "2026-11-25",
+      "first_seen": "2026-11-25T20:02:29.595828+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "Data Warehouse",
+        "SQL / Relacional",
+        "Data Engineer",
+        "Big Data"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
     "4481763319": {
       "title": "AI Engineer",
       "company": "CRAFTLabs",
@@ -3907,25 +4337,6 @@
       "location": "Greater Madrid Metropolitan Area",
       "url": "https://es.linkedin.com/jobs/view/staff-ai-engineer-madrid-at-oliver-bernard-4490105705",
       "date": "2026-11-16",
-      "first_seen": "2026-11-23T13:07:16.481440+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Flujos Agénticos / Multi-Agent",
-        "Generative AI & LLMs",
-        "FastAPI & Python",
-        "Cloud AWS & DevOps"
-      ],
-      "portal": "LinkedIn",
-      "profile": "agentic"
-    },
-    "4465951930": {
-      "title": "GenAI Senior Engineer - EY GDS Spain - Hybrid",
-      "company": "EY",
-      "location": "Málaga, Andalusia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/genai-senior-engineer-ey-gds-spain-hybrid-at-ey-4465951930",
-      "date": "2026-11-20",
       "first_seen": "2026-11-23T13:07:16.481440+00:00",
       "status": "new",
       "fit": "excelente",
@@ -4385,47 +4796,6 @@
       "portal": "LinkedIn",
       "profile": "agentic"
     },
-    "4492872372": {
-      "title": "Desarrollador de Productos de Datos (SR)",
-      "company": "Talent Connect",
-      "location": "Buenos Aires, Buenos Aires Province, Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/desarrollador-de-productos-de-datos-sr-at-talent-connect-4492872372",
-      "date": "2026-11-21",
-      "first_seen": "2026-11-23T22:10:23.159905+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "ETL / Pipelines",
-        "Data Warehouse",
-        "Informatica / PowerCenter",
-        "SQL / Relacional",
-        "BI / Reporting"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4492908526": {
-      "title": "Ingeniero de Datos Senior",
-      "company": "Aszendit Tech",
-      "location": "Madrid, Community of Madrid, Spain",
-      "url": "https://es.linkedin.com/jobs/view/ingeniero-de-datos-senior-at-aszendit-tech-4492908526",
-      "date": "2026-11-20",
-      "first_seen": "2026-11-23T22:10:23.159905+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Databricks",
-        "Spark / PySpark",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer",
-        "BI / Reporting"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
     "4492625304": {
       "title": "AI Engineer",
       "company": "Amaris Consulting | Part of Mantu",
@@ -4514,293 +4884,6 @@
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
-    },
-    "4493049245": {
-      "title": "Desarrollador de datos",
-      "company": "Sofre Digital SA",
-      "location": "Greater Buenos Aires",
-      "url": "https://ar.linkedin.com/jobs/view/desarrollador-de-datos-at-sofre-digital-sa-4493049245",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "alto",
-      "fit_score": 65,
-      "matched_skills": [
-        "Data Warehouse",
-        "SQL / Relacional",
-        "BI / Reporting"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4494384773": {
-      "title": "Desarrollador de Productos de Datos (SR)- IICS- Teradata",
-      "company": "Rocket Stars",
-      "location": "Buenos Aires, Buenos Aires Province, Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/desarrollador-de-productos-de-datos-sr-iics-teradata-at-rocket-stars-4494384773",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "ETL / Pipelines",
-        "Informatica / PowerCenter",
-        "SQL / Relacional",
-        "BI / Reporting"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4493042693": {
-      "title": "Ingeniero de datos",
-      "company": "Adecco",
-      "location": "Gobernador Crespo, Santa Fe, Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/ingeniero-de-datos-at-adecco-4493042693",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Databricks",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4494301036": {
-      "title": "Analytics Engineer",
-      "company": "NexusLeap",
-      "location": "Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/analytics-engineer-at-nexusleap-4494301036",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "AWS / Cloud",
-        "Airflow",
-        "Spark / PySpark",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Analytics Engineer",
-        "BI / Reporting"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4476512692": {
-      "title": "Ingeniero/a de Datos - Córdoba",
-      "company": "Holcim Argentina",
-      "location": "Cordoba, Córdoba, Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/ingeniero-a-de-datos-c%C3%B3rdoba-at-holcim-argentina-4476512692",
-      "date": "2026-11-18",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Airflow",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4494399200": {
-      "title": "Azure Data Engineer - Ica/Chimbote/Pasco",
-      "company": "NTT DATA Europe & Latam",
-      "location": "Trujillo, La Libertad, Peru",
-      "url": "https://pe.linkedin.com/jobs/view/azure-data-engineer-ica-chimbote-pasco-at-ntt-data-europe-latam-4494399200",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Databricks",
-        "AWS / Cloud",
-        "Spark / PySpark",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4492969692": {
-      "title": "Data Engineer (Azure Databricks + Python) - Remote Work | REF#294137",
-      "company": "BairesDev",
-      "location": "Guayas, Ecuador",
-      "url": "https://ec.linkedin.com/jobs/view/data-engineer-azure-databricks-%2B-python-remote-work-ref%23294137-at-bairesdev-4492969692",
-      "date": "2026-11-20",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 95,
-      "matched_skills": [
-        "Databricks",
-        "Python",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4494418154": {
-      "title": "Data Engineer AWS",
-      "company": "AVOS Tech | Chile",
-      "location": "Las Condes, Santiago Metropolitan Region, Chile",
-      "url": "https://cl.linkedin.com/jobs/view/data-engineer-aws-at-avos-tech-chile-4494418154",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Databricks",
-        "AWS / Cloud",
-        "Airflow",
-        "Spark / PySpark",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4493021627": {
-      "title": "Data Engineer | Databricks & AWS",
-      "company": "SEREM Consultoría Empresarial",
-      "location": "Madrid, Community of Madrid, Spain",
-      "url": "https://es.linkedin.com/jobs/view/data-engineer-databricks-aws-at-serem-consultor%C3%ADa-empresarial-4493021627",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Databricks",
-        "AWS / Cloud",
-        "ETL / Pipelines",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4494125745": {
-      "title": "Data Engineer (Python / PySpark)",
-      "company": "Arelance",
-      "location": "Madrid, Community of Madrid, Spain",
-      "url": "https://es.linkedin.com/jobs/view/data-engineer-python-pyspark-at-arelance-4494125745",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "AWS / Cloud",
-        "Spark / PySpark",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4494084393": {
-      "title": "Senior Data Engineer (Snowflake, DBT & Python)",
-      "company": "Capgemini Engineering",
-      "location": "Bogota, D.C., Capital District, Colombia",
-      "url": "https://co.linkedin.com/jobs/view/senior-data-engineer-snowflake-dbt-python-at-capgemini-engineering-4494084393",
-      "date": "2026-11-23",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Snowflake",
-        "AWS / Cloud",
-        "Spark / PySpark",
-        "Python",
-        "ETL / Pipelines",
-        "Data Warehouse",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4481037549": {
-      "title": "Data Engineer Sr.",
-      "company": "Stefanini LATAM",
-      "location": "Bogota, D.C., Capital District, Colombia",
-      "url": "https://co.linkedin.com/jobs/view/data-engineer-sr-at-stefanini-latam-4481037549",
-      "date": "2026-11-19",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Data Engineer",
-        "BI / Reporting",
-        "Big Data"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4492995703": {
-      "title": "Senior Data Engineer",
-      "company": "Qubika",
-      "location": "Mexico",
-      "url": "https://mx.linkedin.com/jobs/view/senior-data-engineer-at-qubika-4492995703",
-      "date": "2026-11-20",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Databricks",
-        "Spark / PySpark",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
-    },
-    "4414690382": {
-      "title": "Senior Data Engineer",
-      "company": "Salesforce",
-      "location": "Mexico City, Mexico",
-      "url": "https://mx.linkedin.com/jobs/view/senior-data-engineer-at-salesforce-4414690382",
-      "date": "2026-11-24",
-      "first_seen": "2026-11-24T20:45:55.499454+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Snowflake",
-        "AWS / Cloud",
-        "Airflow",
-        "Spark / PySpark",
-        "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer"
-      ],
-      "portal": "LinkedIn",
-      "profile": "sde"
     },
     "4414193803": {
       "title": "Software Engineer - AI Systems",
@@ -7702,36 +7785,12 @@
       "portal": "LinkedIn",
       "source": "cli"
     },
-    "4482206261": {
-      "title": "Data Engineer - Big Query - EY GDS Spain - Hybrid",
-      "company": "Universia España",
-      "location": "Málaga, Andalusia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/data-engineer-big-query-ey-gds-spain-hybrid-at-universia-espa%C3%B1a-4482206261",
-      "date": "2026-11-02",
-      "first_seen": "2026-11-06T13:02:40.363972+00:00",
-      "status": "new",
-      "fit": "high",
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
     "4487020980": {
       "title": "Data Engineer",
       "company": "IXEN",
       "location": "Madrid, Community of Madrid, Spain",
       "url": "https://es.linkedin.com/jobs/view/data-engineer-at-ixen-4487020980",
       "date": "2026-11-03",
-      "first_seen": "2026-11-06T13:02:40.363972+00:00",
-      "status": "new",
-      "fit": "high",
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
-    "4485092000": {
-      "title": "Hibrido BCN - Senior Data Engineer",
-      "company": "Capitole",
-      "location": "Greater Barcelona Metropolitan Area",
-      "url": "https://es.linkedin.com/jobs/view/hibrido-bcn-senior-data-engineer-at-capitole-4485092000",
-      "date": "2026-11-04",
       "first_seen": "2026-11-06T13:02:40.363972+00:00",
       "status": "new",
       "fit": "high",
@@ -9138,23 +9197,6 @@
       "portal": "LinkedIn",
       "source": "cli"
     },
-    "4484127981": {
-      "title": "Forward Deployed Engineer, Generative AI, Google Cloud (Spanish, English)",
-      "company": "Google",
-      "location": "Buenos Aires, Buenos Aires Province, Argentina",
-      "url": "https://ar.linkedin.com/jobs/view/forward-deployed-engineer-generative-ai-google-cloud-spanish-english-at-google-4484127981",
-      "date": "2026-11-19",
-      "first_seen": "2026-11-23T11:40:10.819164+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 85,
-      "matched_skills": [
-        "Python",
-        "ETL / Pipelines"
-      ],
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
     "4465772866": {
       "title": "Senior AI Developer",
       "company": "The Ritz-Carlton Yacht Collection",
@@ -9344,26 +9386,6 @@
         "Airflow",
         "Spark / PySpark",
         "Python",
-        "ETL / Pipelines",
-        "SQL / Relacional",
-        "Data Engineer",
-        "Big Data"
-      ],
-      "portal": "LinkedIn",
-      "source": "cli"
-    },
-    "4481868789": {
-      "title": "Data Engineer - Big Query - EY GDS Spain - Hybrid",
-      "company": "EY",
-      "location": "Málaga, Andalusia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/data-engineer-big-query-ey-gds-spain-hybrid-at-ey-4481868789",
-      "date": "2026-11-17",
-      "first_seen": "2026-11-23T11:40:10.819164+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Spark / PySpark",
         "ETL / Pipelines",
         "SQL / Relacional",
         "Data Engineer",
@@ -11255,25 +11277,6 @@
       "location": "Greater Madrid Metropolitan Area",
       "url": "https://es.linkedin.com/jobs/view/staff-ai-engineer-madrid-at-oliver-bernard-4490105705",
       "date": "2026-11-16",
-      "first_seen": "2026-11-23T13:07:16.481440+00:00",
-      "status": "new",
-      "fit": "excelente",
-      "fit_score": 100,
-      "matched_skills": [
-        "Flujos Agénticos / Multi-Agent",
-        "Generative AI & LLMs",
-        "FastAPI & Python",
-        "Cloud AWS & DevOps"
-      ],
-      "portal": "LinkedIn",
-      "profile": "agentic"
-    },
-    "4465951930": {
-      "title": "GenAI Senior Engineer - EY GDS Spain - Hybrid",
-      "company": "EY",
-      "location": "Málaga, Andalusia, Spain",
-      "url": "https://es.linkedin.com/jobs/view/genai-senior-engineer-ey-gds-spain-hybrid-at-ey-4465951930",
-      "date": "2026-11-20",
       "first_seen": "2026-11-23T13:07:16.481440+00:00",
       "status": "new",
       "fit": "excelente",

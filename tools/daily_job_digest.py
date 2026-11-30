@@ -71,68 +71,148 @@ DISALLOWED_LOCATIONS = {
     "singapore", "new zealand", "switzerland", "sweden", "austria", "belgium", "denmark", "norway", "finland"
 }
 
-# Patterns for jobs requiring intermediate, upper-intermediate, advanced, fluent, conversational, or bilingual English
-DISQUALIFIED_LEVEL_WORDS = [
-    r"\bintermedi(?:ate|o|a)\b",
-    r"\bupper[- ]intermediate\b",
-    r"\bintermedio[- ](?:avanzado|alto|medio)\b",
-    r"\badvance[d]?\b",
-    r"\bavanzad[oa]\b",
-    r"\bfluent\b",
-    r"\bfluency\b",
-    r"\bfluid[oa]\b",
-    r"\bfluidez\b",
-    r"\bconversation(?:al)?\b",
-    r"\bconversacion(?:al)?\b",
-    r"\bspoken\b",
-    r"\bhablad[oa]\b",
-    r"\boral\b",
-    r"\bbilingual\b",
-    r"\bbiling[uü]e\b",
-    r"\bnative\b",
-    r"\bnativ[oa]\b",
-    r"\bproficien(?:t|cy)\b",
-    r"\bdominio\b",
-    r"\bworking\s+proficiency\b",
-    r"\bprofessional\s+proficiency\b",
-    r"\bprofessional\s+working\b",
-    r"\bstrong\b",
-    r"\bs[oó]lid[oa]\b",
-    r"\bgood\b",
-    r"\bbuen[oa]?\b",
-    r"\bhigh\b",
-    r"\balt[oa]\b",
-    r"\bexcellent\b",
-    r"\bexcelente\b",
-    r"\bb1\b",
-    r"\bb2\b",
-    r"\bc1\b",
-    r"\bc2\b",
-    r"\bexcluyente\b",
-    r"\bmandatory\b",
-    r"\bmandatori[oa]\b",
-    r"\bobligatori[oa]\b",
-    r"\bindispensable\b",
-    r"\ba\s+must\b",
+# =====================================================================
+# 1. MODALITY FILTER: Must be strictly Remote (100% Remoto / Remota),
+#    EXCLUDING any hybrid ("hibrido", "hibrida") or onsite ("presencial")
+# =====================================================================
+DISQUALIFIED_MODALITY_PATTERNS = [
+    # Hybrid patterns (Spanish & English)
+    r"\b(h[ií]brid[oa]s?|hybrid)\b",
+    r"\b(semi[- ]?presencial(?:es)?|semipresencial(?:es)?)\b",
+    r"\bmodelo\s+h[ií]brid[oa]\b",
+    r"\besquema\s+h[ií]brid[oa]\b",
+    r"\bmodalidad\s+h[ií]brid[oa]\b",
+    r"\bwork\s+model\s*[:\-–—]?\s*hybrid\b",
+    r"\bhybrid\s+(?:work|model|role|position|setup|environment)\b",
+    r"\bhybrid\s+\d+[\-\s]?\d*\s*(?:days?|times?|veces|d[ií]as)\b",
+    r"\b\d+[\-\s]?\d*\s*(?:days?|d[ií]as|veces|times?)\s*(?:a\s+la\s+semana|por\s+semana|per\s+week|\/week)\s*(?:en\s+la\s+oficina|in\s+the\s+office|en\s+oficina|in\s+office|presencial|h[ií]brid[oa]|hybrid)?\b",
+
+    # Presencial / On-site patterns (Spanish & English)
+    r"\b(presencial(?:es)?|on[- ]?site|in[- ]?person)\b",
+    r"\bmodalidad\s+presencial\b",
+    r"\btrabajo\s+presencial\b",
+    r"\ben\s+oficina(?:s)?\b",
+    r"\bir\s+a\s+la\s+oficina\b",
+    r"\basistir\s+a\s+la\s+oficina\b",
+    r"\bacudir\s+a\s+la\s+oficina\b",
+    r"\bvisitar\s+la\s+oficina\b",
+    r"\boffice[- ]based\b",
+    r"\bwork\s+from\s+office\b",
 ]
 
-COMPILED_DISQUALIFIED = re.compile("|".join(DISQUALIFIED_LEVEL_WORDS), re.IGNORECASE)
+COMPILED_MODALITY_DISQUALIFIED = re.compile("|".join(DISQUALIFIED_MODALITY_PATTERNS), re.IGNORECASE)
 
-DIRECT_DISQUALIFY_PATTERNS = [
+MODALITY_NEGATION = re.compile(
+    r"\b(no|not|nada|cero|sin|100%\s+remoto,\s*no|100%\s+remoto\s+sin)\s+(?:es\s+|d[ií]as\s+)?(h[ií]brid[oa]s?|presencial(?:es)?|hybrid|on[- ]?site|en\s+oficina)\b",
+    re.IGNORECASE
+)
+
+REMOTE_CONFIRMATION_PATTERN = re.compile(
+    r"\b(remot[oa]s?|remote|teletrabajo|home[- ]?office|work\s+from\s+home|wfh)\b",
+    re.IGNORECASE
+)
+
+
+def has_disqualified_modality(text: str) -> tuple[bool, str]:
+    """Check if job mentions hybrid or on-site modality (not 100% remote)."""
+    if not text:
+        return False, ""
+    clean = clean_html_text(text)
+
+    for m in COMPILED_MODALITY_DISQUALIFIED.finditer(clean):
+        # Check if preceded by negation (e.g. 'no presencial', 'nada de presencial', 'no híbrido')
+        start = max(0, m.start() - 30)
+        span = clean[start:min(len(clean), m.end() + 15)]
+        if MODALITY_NEGATION.search(span):
+            continue
+        return True, m.group(0)
+
+    return False, ""
+
+
+def is_confirmed_remote(text: str) -> bool:
+    """Verify that the job text confirms remote / teletrabajo modality."""
+    if not text:
+        return False
+    return bool(REMOTE_CONFIRMATION_PATTERN.search(clean_html_text(text)))
+
+
+# =====================================================================
+# 2. LANGUAGE FILTER: Exclude "english", "advanced english",
+#    "intermediate english", prefer vacancies written in Spanish
+# =====================================================================
+SPANISH_STOPWORDS = {
+    "de", "la", "el", "en", "y", "a", "los", "del", "se", "las", "por", "un", "para",
+    "con", "no", "una", "su", "al", "lo", "como", "más", "pero", "sus", "le", "ya",
+    "este", "esta", "entre", "cuando", "muy", "sin", "sobre", "también", "hasta",
+    "hay", "donde", "quien", "desde", "todo", "todos", "nos", "durante", "uno", "les",
+    "ni", "contra", "otros", "ese", "eso", "esto", "antes", "algunos", "unos", "experiencia",
+    "requisitos", "conocimiento", "habilidades", "empresa", "modalidad", "funciones",
+    "buscamos", "nuestro", "nuestra", "equipo", "trabajo", "años", "beneficios", "remoto",
+    "vacante", "datos", "desarrollo", "diseño", "proyectos", "tecnología", "profesional"
+}
+
+ENGLISH_STOPWORDS = {
+    "the", "and", "to", "of", "a", "in", "is", "that", "for", "you", "it", "with", "on",
+    "as", "are", "at", "be", "this", "have", "from", "or", "one", "had", "by", "word",
+    "but", "not", "what", "all", "were", "we", "when", "your", "can", "said", "there",
+    "use", "an", "each", "which", "she", "do", "how", "their", "if", "will", "up",
+    "other", "about", "out", "many", "then", "them", "these", "so", "some", "her",
+    "would", "make", "like", "him", "into", "time", "has", "look", "two", "more",
+    "write", "go", "see", "number", "way", "could", "people", "my", "than", "first",
+    "been", "call", "who", "its", "now", "find", "requirements", "responsibilities",
+    "experience", "role", "team", "work", "looking", "skills", "qualifications", "our",
+    "join", "we're", "you'll", "what", "about", "benefits", "remote", "company"
+}
+
+
+def is_text_in_english(text: str) -> tuple[bool, str]:
+    """Detect if the text is predominantly written in English instead of Spanish."""
+    if not text:
+        return False, ""
+    clean = clean_html_text(text).lower()
+    words = re.findall(r"\b[a-záéíóúñ]{2,}\b", clean)
+    if len(words) < 15:
+        return False, ""
+
+    es_count = sum(1 for w in words if w in SPANISH_STOPWORDS)
+    en_count = sum(1 for w in words if w in ENGLISH_STOPWORDS)
+
+    # If English words heavily outweigh Spanish words
+    if en_count >= 15 and en_count > es_count * 1.5:
+        return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
+    if es_count < 5 and en_count >= 10:
+        return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
+
+    return False, ""
+
+
+# Explicit English patterns to disqualify: "english", "advanced english", "intermediate english", etc.
+EXPLICIT_ENGLISH_PATTERNS = [
+    r"\benglish\b",
+    r"\badvanced\s+english\b",
+    r"\bintermediate\s+english\b",
+    r"\bfluent\s+english\b",
+    r"\bconversational\s+english\b",
+    r"\bstrong\s+english\b",
+    r"\bwritten\s+english\b",
+    r"\bspoken\s+english\b",
+    r"\benglish\s*[:\-–—]?\s*(?:b1|b2|c1|c2|advanced|fluent|intermediate)\b",
+    r"\b(?:c1|c2)\s*(?:english|ingl[eé]s)\b",
+    r"\bingl[eé]s\s*(?:intermedio|avanzado|fluido|conversacional|b1|b2|c1|c2|excluyente|obligatorio|mandatorio|indispensable)\b",
+    r"\b(?:intermedio|avanzado|fluido|conversacional|b1|b2|c1|c2|excluyente|obligatorio|mandatorio|indispensable)\s+en\s+ingl[eé]s\b",
+    r"\bnivel\s+de\s+ingl[eé]s\s*[:\-–—]?\s*(?:intermedio|avanzado|fluido|conversacional|b1|b2|c1|c2|excluyente)\b",
     r"\b(bilingual|biling[uü]e)\b",
     r"\b(c1|c2)\s*(level|nivel)?\b",
     r"\b(b1|b2)\s*(level|nivel)\b",
-    r"\b(english|ingl[eé]s)\s*[:\-–—]?\s*(b1|b2|c1|c2)\b",
-    r"\b(c1|c2)\s*(english|ingl[eé]s)\b",
     r"\bcv\s+(in\s+english|en\s+ingl[eé]s)\b",
     r"\b(submit|send)\s+(your\s+)?(cv|resume|application)\s+in\s+english\b",
     r"\b(interview|entrevista)[s]?\s+(in\s+english|en\s+ingl[eé]s)\b",
-    r"\benglish\s+is\s+(our\s+company\s+language|used\s+for\s+any\s+business|a\s+must|required)\b",
-    r"\b(must|need\s+to)\s+speak\s+english\b",
 ]
-COMPILED_DIRECT = re.compile("|".join(DIRECT_DISQUALIFY_PATTERNS), re.IGNORECASE)
 
-NEGATION_PATTERNS = re.compile(
+COMPILED_EXPLICIT_ENGLISH = re.compile("|".join(EXPLICIT_ENGLISH_PATTERNS), re.IGNORECASE)
+
+ENGLISH_NEGATION = re.compile(
     r"\b(no\s+es\s+excluyente|no\s+excluyente|no\s+requerido|no\s+es\s+requisito|no\s+obligatorio|not\s+required|not\s+mandatory|no\s+indispensable)\b",
     re.IGNORECASE
 )
@@ -143,6 +223,33 @@ def clean_html_text(text: str) -> str:
         return ""
     no_html = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", no_html).strip()
+
+
+def has_english_requirement_or_content(text: str) -> tuple[bool, str]:
+    """Check if text contains English requirements or is predominantly written in English."""
+    if not text:
+        return False, ""
+    clean = clean_html_text(text)
+
+    # 1. Check if the whole text is predominantly written in English
+    is_en, reason_en = is_text_in_english(clean)
+    if is_en:
+        return True, reason_en
+
+    # 2. Check explicit mention of 'english' or intermediate/advanced english
+    for m in COMPILED_EXPLICIT_ENGLISH.finditer(clean):
+        start = max(0, m.start() - 25)
+        span = clean[start:min(len(clean), m.end() + 25)]
+        if ENGLISH_NEGATION.search(span):
+            continue
+        return True, f"contiene '{m.group(0)}'"
+
+    return False, ""
+
+
+# Backward-compatible aliases
+has_advanced_english_requirement = has_english_requirement_or_content
+has_intermediate_or_higher_english = has_english_requirement_or_content
 
 # Negative patterns that disqualify or heavily penalize junior/unrelated roles
 COMMON_NEGATIVE_PATTERNS = [
@@ -298,50 +405,6 @@ PROFILES = {
 }
 
 
-def has_intermediate_or_higher_english(text: str) -> tuple[bool, str]:
-    """Check if text requires English skills equal to or higher than Intermediate (B1, B2, C1, C2, etc.)."""
-    if not text:
-        return False, ""
-
-    clean_text = clean_html_text(text)
-
-    # 1. Direct standalone patterns
-    m_direct = COMPILED_DIRECT.search(clean_text)
-    if m_direct:
-        start = max(0, m_direct.start() - 20)
-        prefix = clean_text[start:m_direct.start()].lower()
-        if not re.search(r"\b(no|not|sin)\s+$", prefix):
-            return True, f"direct: {m_direct.group(0)}"
-
-    # 2. Segments / bullet points
-    segments = re.split(r"[.\n\r;•\-\|\*\<\>]+", clean_text)
-    for seg in segments:
-        seg_lower = seg.lower()
-        if "english" in seg_lower or "inglés" in seg_lower or "ingles" in seg_lower:
-            if NEGATION_PATTERNS.search(seg_lower):
-                continue
-            m = COMPILED_DISQUALIFIED.search(seg_lower)
-            if m:
-                return True, f"segment '{seg.strip()[:60]}' -> '{m.group(0)}'"
-
-    # 3. Proximity window around English mentions (only if not negated)
-    proximity_pattern = re.compile(
-        r"(?:(?P<pre>" + "|".join(DISQUALIFIED_LEVEL_WORDS) + r")\W+(?:\w+\W+){0,6}(?:english|ingl[eé]s|ingles))|"
-        r"(?:(?:english|ingl[eé]s|ingles)\W+(?:\w+\W+){0,6}(?P<post>" + "|".join(DISQUALIFIED_LEVEL_WORDS) + r"))",
-        re.IGNORECASE
-    )
-    for m in proximity_pattern.finditer(clean_text):
-        matched_span = clean_text[max(0, m.start() - 25):min(len(clean_text), m.end() + 25)]
-        if not NEGATION_PATTERNS.search(matched_span):
-            return True, f"proximity: {m.group(0)}"
-
-    return False, ""
-
-
-# Backward-compatible alias
-has_advanced_english_requirement = has_intermediate_or_higher_english
-
-
 def score_and_enrich_job(job: dict, profile_key: str) -> tuple[int, str, list[str]]:
     """Score a job against the selected candidate profile (sde or agentic)."""
     p_cfg = PROFILES[profile_key]
@@ -351,8 +414,17 @@ def score_and_enrich_job(job: dict, profile_key: str) -> tuple[int, str, list[st
     description = (job.get("description") or "").strip()
     text = f"{title} {company} {location} {description}".lower()
 
-    # Disqualification if advanced English required
-    has_eng, _ = has_advanced_english_requirement(text)
+    # Disqualification if hybrid or on-site
+    has_mod, _ = has_disqualified_modality(text)
+    if has_mod:
+        return 10, "BAJO", []
+
+    # Disqualification if not confirmed remote
+    if not is_confirmed_remote(text):
+        return 10, "BAJO", []
+
+    # Disqualification if English content or English requirement
+    has_eng, _ = has_english_requirement_or_content(text)
     if has_eng:
         return 10, "BAJO", []
 
@@ -546,8 +618,11 @@ def run_getonboard_search(categories: list, keywords: list) -> list:
                 payload = json.loads(response.read().decode("utf-8", errors="replace"))
                 for item in payload.get("data", []):
                     attrs = item.get("attributes", {})
-                    # Solo vacantes remotas
+                    # Solo vacantes 100% remotas (descartar si es híbrida o presencial)
                     if not attrs.get("remote"):
+                        continue
+                    remote_mod = str(attrs.get("remote_modality", "")).lower()
+                    if any(h in remote_mod for h in ["hybrid", "presential", "hibrid", "presenc", "semi"]):
                         continue
 
                     title = attrs.get("title", "")
@@ -565,16 +640,15 @@ def run_getonboard_search(categories: list, keywords: list) -> list:
                             except Exception:
                                 pass
 
-                        desc_parts = [
-                            attrs.get("description", ""),
-                            attrs.get("functions", ""),
-                            attrs.get("desirable", ""),
-                            attrs.get("description_headline", ""),
-                            attrs.get("projects", ""),
-                            attrs.get("benefits", ""),
-                            attrs.get("seniority", ""),
+                        raw_parts = [
+                            attrs.get("description"),
+                            attrs.get("functions"),
+                            attrs.get("desirable"),
+                            attrs.get("description_headline"),
+                            attrs.get("projects"),
+                            attrs.get("benefits"),
                         ]
-                        full_desc = " ".join(p for p in desc_parts if p)
+                        full_desc = " ".join(str(p) for p in raw_parts if isinstance(p, str) and p.strip())
 
                         job_dict = {
                             "id": f"gob_{item.get('id')}",
@@ -953,6 +1027,7 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
     today_str = datetime.date.today().strftime("%d/%m/%Y")
     discarded_english_count = 0
+    discarded_modality_count = 0
 
     for j in all_found:
         url = j.get("url", "").rstrip("/")
@@ -962,15 +1037,22 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
         if url in stored_urls or (comp, tit) in stored_pairs:
             continue
 
-        # Filtro de inglés en título y datos básicos
+        # 1. Filtro rápido de modalidad en título y datos básicos
         basic_text = f"{j.get('title', '')} {j.get('company', '')} {j.get('location', '')}"
-        has_eng, eng_term = has_advanced_english_requirement(basic_text)
-        if has_eng:
-            print(f"[FILTRO INGLÉS - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por título: '{eng_term}'")
+        has_mod_basic, mod_basic_term = has_disqualified_modality(basic_text)
+        if has_mod_basic:
+            print(f"[FILTRO MODALIDAD - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por modalidad: '{mod_basic_term}'")
+            discarded_modality_count += 1
+            continue
+
+        # 2. Filtro rápido de idioma en título y datos básicos
+        has_eng_basic, eng_basic_term = has_english_requirement_or_content(basic_text)
+        if has_eng_basic:
+            print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma: '{eng_basic_term}'")
             discarded_english_count += 1
             continue
 
-        # Si no tiene descripción (LinkedIn) y parece vacante prometedora, consultar detalle
+        # 3. Si no tiene descripción (LinkedIn) y parece vacante prometedora, consultar detalle
         description = j.get("description", "")
         if not description and j.get("portal") == "LinkedIn":
             j_id = j.get("id")
@@ -978,11 +1060,26 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
                 description = fetch_linkedin_description(bun_bin, str(j_id))
                 j["description"] = description
 
-        # Filtro profundo de inglés en descripción
+        full_text = f"{j.get('title', '')} {j.get('company', '')} {j.get('location', '')} {description}"
+
+        # 4. Filtro profundo de modalidad (híbrido / presencial / días en oficina) en descripción
         if description:
-            has_eng_desc, eng_desc_term = has_advanced_english_requirement(description)
+            has_mod_desc, mod_desc_term = has_disqualified_modality(full_text)
+            if has_mod_desc:
+                print(f"[FILTRO MODALIDAD - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por modalidad en descripción: '{mod_desc_term}'")
+                discarded_modality_count += 1
+                continue
+
+            # 5. Confirmación estricta de trabajo 100% remoto (solo vacantes remoto o remota)
+            if not is_confirmed_remote(full_text):
+                print(f"[FILTRO MODALIDAD - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por no confirmar trabajo 100% remoto")
+                discarded_modality_count += 1
+                continue
+
+            # 6. Filtro profundo de idioma (inglés/redacción en inglés) en descripción
+            has_eng_desc, eng_desc_term = has_english_requirement_or_content(full_text)
             if has_eng_desc:
-                print(f"[FILTRO INGLÉS - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por requisito en descripción: '{eng_desc_term}'")
+                print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma en descripción: '{eng_desc_term}'")
                 discarded_english_count += 1
                 continue
 
@@ -1020,8 +1117,9 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
     # Ordenar por afinidad
     new_jobs.sort(key=lambda x: x.get("fit_score", 0), reverse=True)
 
-    print(f"[INFO] [{profile_key.upper()}] Vacantes descartadas por exigir inglés intermedio o superior: {discarded_english_count}")
-    print(f"[INFO] [{profile_key.upper()}] Nuevas vacantes acordes encontradas: {len(new_jobs)}")
+    print(f"[INFO] [{profile_key.upper()}] Vacantes descartadas por modalidad híbrida/presencial: {discarded_modality_count}")
+    print(f"[INFO] [{profile_key.upper()}] Vacantes descartadas por idioma (inglés / no español): {discarded_english_count}")
+    print(f"[INFO] [{profile_key.upper()}] Nuevas vacantes 100% remotas en español encontradas: {len(new_jobs)}")
 
     if new_jobs:
         # 1. Guardar archivo HTML local
