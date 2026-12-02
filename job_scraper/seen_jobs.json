@@ -6371,6 +6371,39 @@
       ],
       "portal": "Get on Board",
       "profile": "agentic"
+    },
+    "4497039439": {
+      "title": "Data Engineer (AWS Glue & Redshift) - Remote Work | REF#311718",
+      "company": "BairesDev",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-aws-glue-redshift-remote-work-ref%23311718-at-bairesdev-4497039439",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-02T08:11:01.667238+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 85,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497028715": {
+      "title": "AI Engineer (RAG) - Remote Work | REF#311506",
+      "company": "BairesDev",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/ai-engineer-rag-remote-work-ref%23311506-at-bairesdev-4497028715",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-02T08:15:14.463829+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 80,
+      "matched_skills": [
+        "Generative AI & LLMs"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -10829,6 +10862,23 @@
       ],
       "portal": "Get on Board",
       "profile": "sde"
+    },
+    "4497039439": {
+      "title": "Data Engineer (AWS Glue & Redshift) - Remote Work | REF#311718",
+      "company": "BairesDev",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-aws-glue-redshift-remote-work-ref%23311718-at-bairesdev-4497039439",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-02T08:11:01.667238+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 85,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_agentic": {
@@ -12840,6 +12890,22 @@
         "Bases de Datos & SQL"
       ],
       "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "4497028715": {
+      "title": "AI Engineer (RAG) - Remote Work | REF#311506",
+      "company": "BairesDev",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/ai-engineer-rag-remote-work-ref%23311506-at-bairesdev-4497028715",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-02T08:15:14.463829+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 80,
+      "matched_skills": [
+        "Generative AI & LLMs"
+      ],
+      "portal": "LinkedIn",
       "profile": "agentic"
     }
   }
