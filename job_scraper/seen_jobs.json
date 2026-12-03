@@ -6404,6 +6404,60 @@
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
+    },
+    "4496693925": {
+      "title": "Data Engineer | Apache Airflow & dbt",
+      "company": "Babel",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-apache-airflow-dbt-at-babel-4496693925",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-03T12:47:54.028007+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 95,
+      "matched_skills": [
+        "Airflow",
+        "ETL / Pipelines",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4495459987": {
+      "title": "AI Engineer",
+      "company": "IKERLAN",
+      "location": "Bilbao, Basque Country, Spain",
+      "url": "https://es.linkedin.com/jobs/view/ai-engineer-at-ikerlan-4495459987",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-03T12:49:42.988351+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "LLM Providers (Claude/OpenAI)",
+        "FastAPI & Python",
+        "Cloud AWS & DevOps"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4450408333": {
+      "title": "Machine Learning Engineer Senior",
+      "company": "Apiux Tech",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/machine-learning-engineer-senior-at-apiux-tech-4450408333",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-03T12:49:42.988351+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -10879,6 +10933,24 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4496693925": {
+      "title": "Data Engineer | Apache Airflow & dbt",
+      "company": "Babel",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-apache-airflow-dbt-at-babel-4496693925",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-03T12:47:54.028007+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 95,
+      "matched_skills": [
+        "Airflow",
+        "ETL / Pipelines",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_agentic": {
@@ -12904,6 +12976,42 @@
       "fit_score": 80,
       "matched_skills": [
         "Generative AI & LLMs"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4495459987": {
+      "title": "AI Engineer",
+      "company": "IKERLAN",
+      "location": "Bilbao, Basque Country, Spain",
+      "url": "https://es.linkedin.com/jobs/view/ai-engineer-at-ikerlan-4495459987",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-03T12:49:42.988351+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "LLM Providers (Claude/OpenAI)",
+        "FastAPI & Python",
+        "Cloud AWS & DevOps"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4450408333": {
+      "title": "Machine Learning Engineer Senior",
+      "company": "Apiux Tech",
+      "location": "Bogota, D.C., Capital District, Colombia",
+      "url": "https://co.linkedin.com/jobs/view/machine-learning-engineer-senior-at-apiux-tech-4450408333",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-03T12:49:42.988351+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
