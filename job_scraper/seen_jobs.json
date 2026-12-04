@@ -6458,6 +6458,147 @@
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
+    },
+    "4497309129": {
+      "title": "Data Engineer (Palantir Foundry & Data Architecture) - Remote Work",
+      "company": "BairesDev",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-palantir-foundry-data-architecture-remote-work-at-bairesdev-4497309129",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "alto",
+      "fit_score": 70,
+      "matched_skills": [
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497047013": {
+      "title": "Data Engineer (Azure Databricks + Python) - Remote Work | REF#295246",
+      "company": "BairesDev",
+      "location": "Peru",
+      "url": "https://pe.linkedin.com/jobs/view/data-engineer-azure-databricks-%2B-python-remote-work-ref%23295246-at-bairesdev-4497047013",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 95,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497508883": {
+      "title": "Data Engineer Azure",
+      "company": "KAIROS DIGITAL SOLUTIONS",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-azure-at-kairos-digital-solutions-4497508883",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497364086": {
+      "title": "Azure Data Engineer",
+      "company": "CITI",
+      "location": "Mexico City, Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/azure-data-engineer-at-citi-4497364086",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497008714": {
+      "title": "AI Engineer (Azure Functions) - Remote Work | REF#311647",
+      "company": "BairesDev",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/ai-engineer-azure-functions-remote-work-ref%23311647-at-bairesdev-4497008714",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "alto",
+      "fit_score": 65,
+      "matched_skills": [],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497838539": {
+      "title": "Senior AI Engineer - Grafana AI/ML | Spain | Remote",
+      "company": "Grafana Labs",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/senior-ai-engineer-grafana-ai-ml-spain-remote-at-grafana-labs-4497838539",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 90,
+      "matched_skills": [],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497365067": {
+      "title": "Senior Python Engineer (100% remoto)",
+      "company": "Vermont Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/senior-python-engineer-100%25-remoto-at-vermont-solutions-4497365067",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Generative AI & LLMs",
+        "LLM Providers (Claude/OpenAI)",
+        "FastAPI & Python",
+        "APIs RESTful & Backend",
+        "Frontend (React/TypeScript)",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497199695": {
+      "title": "Full-stack Python AI Engineer - Remote Work",
+      "company": "BairesDev",
+      "location": "Veracruz, Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/full-stack-python-ai-engineer-remote-work-at-bairesdev-4497199695",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 80,
+      "matched_skills": [
+        "FastAPI & Python"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -10951,6 +11092,80 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4497309129": {
+      "title": "Data Engineer (Palantir Foundry & Data Architecture) - Remote Work",
+      "company": "BairesDev",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-palantir-foundry-data-architecture-remote-work-at-bairesdev-4497309129",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "alto",
+      "fit_score": 70,
+      "matched_skills": [
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497047013": {
+      "title": "Data Engineer (Azure Databricks + Python) - Remote Work | REF#295246",
+      "company": "BairesDev",
+      "location": "Peru",
+      "url": "https://pe.linkedin.com/jobs/view/data-engineer-azure-databricks-%2B-python-remote-work-ref%23295246-at-bairesdev-4497047013",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 95,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497508883": {
+      "title": "Data Engineer Azure",
+      "company": "KAIROS DIGITAL SOLUTIONS",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-azure-at-kairos-digital-solutions-4497508883",
+      "date": "2026-12-04",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4497364086": {
+      "title": "Azure Data Engineer",
+      "company": "CITI",
+      "location": "Mexico City, Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/azure-data-engineer-at-citi-4497364086",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:22:26.539131+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_agentic": {
@@ -13012,6 +13227,73 @@
         "FastAPI & Python",
         "Cloud AWS & DevOps",
         "Bases de Datos & SQL"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497008714": {
+      "title": "AI Engineer (Azure Functions) - Remote Work | REF#311647",
+      "company": "BairesDev",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/ai-engineer-azure-functions-remote-work-ref%23311647-at-bairesdev-4497008714",
+      "date": "2026-12-01",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "alto",
+      "fit_score": 65,
+      "matched_skills": [],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497838539": {
+      "title": "Senior AI Engineer - Grafana AI/ML | Spain | Remote",
+      "company": "Grafana Labs",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/senior-ai-engineer-grafana-ai-ml-spain-remote-at-grafana-labs-4497838539",
+      "date": "2026-12-02",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 90,
+      "matched_skills": [],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497365067": {
+      "title": "Senior Python Engineer (100% remoto)",
+      "company": "Vermont Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/senior-python-engineer-100%25-remoto-at-vermont-solutions-4497365067",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Generative AI & LLMs",
+        "LLM Providers (Claude/OpenAI)",
+        "FastAPI & Python",
+        "APIs RESTful & Backend",
+        "Frontend (React/TypeScript)",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "4497199695": {
+      "title": "Full-stack Python AI Engineer - Remote Work",
+      "company": "BairesDev",
+      "location": "Veracruz, Mexico",
+      "url": "https://mx.linkedin.com/jobs/view/full-stack-python-ai-engineer-remote-work-at-bairesdev-4497199695",
+      "date": "2026-12-03",
+      "first_seen": "2026-12-04T19:27:47.783008+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 80,
+      "matched_skills": [
+        "FastAPI & Python"
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
