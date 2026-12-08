@@ -817,6 +817,17 @@ def write_github_step_summary(new_jobs: list, today_str: str, profile_key: str):
         print(f"[WARN] Error al escribir en GITHUB_STEP_SUMMARY: {e}", file=sys.stderr)
 
 
+def _smtp_login_direct(server: smtplib.SMTP, user: str, password: str) -> None:
+    """Authenticate using AUTH PLAIN directly if supported so 535 raises SMTPAuthenticationError cleanly."""
+    auth_features = server.esmtp_features.get("auth", "").upper()
+    if "PLAIN" in auth_features:
+        server.user = user
+        server.password = password
+        server.auth("PLAIN", server.auth_plain, initial_response_ok=True)
+    else:
+        server.login(user, password)
+
+
 def send_email(subject: str, html_content: str, recipient: str) -> bool:
     """Send HTML email via Gmail SMTP using App Password with IPv4, SSL/TLS, and retries."""
     smtp_user = os.environ.get("GMAIL_USER", "ebolivar1000@gmail.com").strip()
@@ -858,20 +869,20 @@ def send_email(subject: str, html_content: str, recipient: str) -> bool:
                     if cfg["ssl"]:
                         with smtplib.SMTP_SSL("smtp.gmail.com", cfg["port"], context=ssl_context, timeout=30) as server:
                             server.ehlo()
-                            server.login(smtp_user, smtp_password)
+                            _smtp_login_direct(server, smtp_user, smtp_password)
                             server.sendmail(smtp_user, recipient, msg.as_string())
                     else:
                         with smtplib.SMTP("smtp.gmail.com", cfg["port"], timeout=30) as server:
                             server.ehlo()
                             server.starttls(context=ssl_context)
                             server.ehlo()
-                            server.login(smtp_user, smtp_password)
+                            _smtp_login_direct(server, smtp_user, smtp_password)
                             server.sendmail(smtp_user, recipient, msg.as_string())
 
                     print(f"[OK] Correo enviado exitosamente a {recipient}: '{subject}'")
                     return True
                 except smtplib.SMTPAuthenticationError as auth_err:
-                    print(f"[ERROR] Error de autenticación SMTP de Gmail (535): {auth_err}", file=sys.stderr)
+                    print(f"[ERROR] Error de autenticación SMTP de Gmail (535 BadCredentials): GMAIL_APP_PASSWORD inválido o revocado, actualizar en GitHub Secrets. Detalle: {auth_err}", file=sys.stderr)
                     return False
                 except Exception as e:
                     print(f"[WARN] Falló intento {attempt} con {cfg['name']}: {type(e).__name__} - {e}", file=sys.stderr)
@@ -885,10 +896,10 @@ def send_email(subject: str, html_content: str, recipient: str) -> bool:
 
 
 def create_github_issue_digest(new_jobs: list, today_str: str, recipient: str, profile_key: str) -> bool:
-    """Fallback notification: create a GitHub Issue assigned to repo owner.
+    """Fallback notification: create a GitHub Issue mentioning @ebolivar1000 in the body.
 
-    GitHub automatically dispatches an email notification with the full issue body
-    directly to the owner's email (ebolivar1000@gmail.com).
+    GitHub automatically dispatches a single mention email containing the full issue body
+    directly to the owner's email (ebolivar1000@gmail.com) without assignment/close spam.
     """
     gh_token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY", "ebolivar1000/ai-job-search-es")
@@ -904,7 +915,7 @@ def create_github_issue_digest(new_jobs: list, today_str: str, recipient: str, p
     lines = [
         f"## {p_cfg['theme_icon']} {p_cfg['name']} - {today_str}",
         "",
-        f"Se encontraron **{len(new_jobs)} nuevas vacantes** filtradas (sin inglés excluyente) y ordenadas por compatibilidad con el perfil de **Everth Bolivar** ({p_cfg['subtitle']}).",
+        f"Hola @ebolivar1000, se encontraron **{len(new_jobs)} nuevas vacantes** filtradas (sin inglés excluyente) y ordenadas por compatibilidad con el perfil de **Everth Bolivar** ({p_cfg['subtitle']}).",
         "",
         "| Calce | Posición | Empresa | Portal | Ubicación | Tecnologías |",
         "|:---:|:---|:---|:---:|:---|:---|",
@@ -932,6 +943,8 @@ def create_github_issue_digest(new_jobs: list, today_str: str, recipient: str, p
     lines.append("---")
     lines.append(f"💡 *Notificación generada automáticamente por [AI Job Search](https://github.com/{repo}) para el perfil {p_cfg['name']}.*")
     body = "\n".join(lines)
+    if len(body) > 60000:
+        body = body[:59900] + "\n\n*(Lista recortada por límite de longitud)*"
 
     headers = {
         "Accept": "application/vnd.github+json",
@@ -942,32 +955,10 @@ def create_github_issue_digest(new_jobs: list, today_str: str, recipient: str, p
 
     issue_label = p_cfg["issue_label"]
 
-    # 1. Cerrar issues antiguos de este mismo perfil para mantener limpio el repositorio
-    try:
-        req_list = urllib.request.Request(
-            f"https://api.github.com/repos/{repo}/issues?labels={issue_label}&state=open",
-            headers=headers
-        )
-        with urllib.request.urlopen(req_list, timeout=10) as resp:
-            old_issues = json.loads(resp.read().decode("utf-8"))
-            for old_iss in old_issues:
-                iss_num = old_iss.get("number")
-                close_payload = json.dumps({"state": "closed"}).encode("utf-8")
-                req_close = urllib.request.Request(
-                    f"https://api.github.com/repos/{repo}/issues/{iss_num}",
-                    data=close_payload,
-                    headers=headers,
-                    method="PATCH"
-                )
-                urllib.request.urlopen(req_close, timeout=10)
-    except Exception as e:
-        print(f"[WARN] No se pudieron cerrar issues antiguos con label '{issue_label}': {e}", file=sys.stderr)
-
-    # 2. Crear nuevo issue asignado al usuario
+    # Crear nuevo issue mencionando a @ebolivar1000 en el cuerpo (sin asignar ni cerrar previos)
     payload = json.dumps({
         "title": title,
         "body": body,
-        "assignees": ["ebolivar1000"],
         "labels": [issue_label]
     }).encode("utf-8")
 
