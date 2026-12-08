@@ -6599,6 +6599,25 @@
       ],
       "portal": "LinkedIn",
       "profile": "agentic"
+    },
+    "gob_ingeniero-a-mlops-y-machine-learning-dsac-chile-remote": {
+      "title": "Ingeniero/a MLOps y Machine Learning",
+      "company": "DSAC Chile",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-a-mlops-y-machine-learning-dsac-chile-remote",
+      "date": "2026-12-07",
+      "first_seen": "2026-12-07T23:59:03.103481+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 85,
+      "matched_skills": [
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -13296,6 +13315,25 @@
         "FastAPI & Python"
       ],
       "portal": "LinkedIn",
+      "profile": "agentic"
+    },
+    "gob_ingeniero-a-mlops-y-machine-learning-dsac-chile-remote": {
+      "title": "Ingeniero/a MLOps y Machine Learning",
+      "company": "DSAC Chile",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-a-mlops-y-machine-learning-dsac-chile-remote",
+      "date": "2026-12-07",
+      "first_seen": "2026-12-07T23:59:03.103481+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 85,
+      "matched_skills": [
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "Get on Board",
       "profile": "agentic"
     }
   }
