@@ -832,7 +832,7 @@ def send_email(subject: str, html_content: str, recipient: str) -> bool:
     """Send HTML email via Gmail SMTP using App Password with IPv4, SSL/TLS, and retries."""
     smtp_user = os.environ.get("GMAIL_USER", "ebolivar1000@gmail.com").strip()
     raw_password = os.environ.get("GMAIL_APP_PASSWORD", "")
-    smtp_password = raw_password.replace(" ", "").strip()
+    smtp_password = "".join(raw_password.split())
 
     if not smtp_password:
         print("[WARN] GMAIL_APP_PASSWORD no está configurado en las variables de entorno ni en GitHub Secrets.", file=sys.stderr)
