@@ -6618,6 +6618,27 @@
       ],
       "portal": "Get on Board",
       "profile": "agentic"
+    },
+    "4499397753": {
+      "title": "Data Engineer Big Data (Spark / PySpark / Azure Databricks)",
+      "company": "METRICA",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-big-data-spark-pyspark-azure-databricks-at-metrica-4499397753",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-10T01:02:26.663657+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "Data Engineer",
+        "Big Data"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_sde": {
@@ -11182,6 +11203,27 @@
         "ETL / Pipelines",
         "SQL / Relacional",
         "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4499397753": {
+      "title": "Data Engineer Big Data (Spark / PySpark / Azure Databricks)",
+      "company": "METRICA",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-big-data-spark-pyspark-azure-databricks-at-metrica-4499397753",
+      "date": "2026-12-09",
+      "first_seen": "2026-12-10T01:02:26.663657+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "Data Engineer",
+        "Big Data"
       ],
       "portal": "LinkedIn",
       "profile": "sde"
