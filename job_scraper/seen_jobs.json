@@ -6639,6 +6639,27 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4501060698": {
+      "title": "DATA ENGINEER BIGQUERY & AIRFLOW. Remoto",
+      "company": "eXperience IT Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-bigquery-airflow-remoto-at-experience-it-solutions-4501060698",
+      "date": "2026-12-10",
+      "first_seen": "2026-12-11T03:44:05.043357+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Airflow",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_sde": {
@@ -11224,6 +11245,27 @@
         "ETL / Pipelines",
         "Data Engineer",
         "Big Data"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4501060698": {
+      "title": "DATA ENGINEER BIGQUERY & AIRFLOW. Remoto",
+      "company": "eXperience IT Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-bigquery-airflow-remoto-at-experience-it-solutions-4501060698",
+      "date": "2026-12-10",
+      "first_seen": "2026-12-11T03:44:05.043357+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Airflow",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
       ],
       "portal": "LinkedIn",
       "profile": "sde"
