@@ -6660,6 +6660,88 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4500175259": {
+      "title": "Data Engineer Senior – Databricks, ETL/ELT y Cloud – Remoto con inglés",
+      "company": "MaxIT Consulting - Max Corporate Group",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-senior-%E2%80%93-databricks-etl-elt-y-cloud-%E2%80%93-remoto-con-ingl%C3%A9s-at-maxit-consulting-max-corporate-group-4500175259",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "ETL / Pipelines",
+        "Informatica / PowerCenter",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4500165570": {
+      "title": "Senior Data Engineer Azure Databricks – Migración Informatica/GCP – Remoto",
+      "company": "MaxIT Consulting - Max Corporate Group",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/senior-data-engineer-azure-databricks-%E2%80%93-migraci%C3%B3n-informatica-gcp-%E2%80%93-remoto-at-maxit-consulting-max-corporate-group-4500165570",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "ETL / Pipelines",
+        "Informatica / PowerCenter",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4500135569": {
+      "title": "Data Engineer",
+      "company": "KAIROS DIGITAL SOLUTIONS",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-at-kairos-digital-solutions-4500135569",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Airflow",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer",
+        "Big Data"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4501394000": {
+      "title": "Ingeniero/a de Datos Senior",
+      "company": "Intelequia",
+      "location": "Canary Islands, Spain",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-de-datos-senior-at-intelequia-4501394000",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Analytics Engineer",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_sde": {
@@ -11265,6 +11347,88 @@
         "Airflow",
         "ETL / Pipelines",
         "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4500175259": {
+      "title": "Data Engineer Senior – Databricks, ETL/ELT y Cloud – Remoto con inglés",
+      "company": "MaxIT Consulting - Max Corporate Group",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-senior-%E2%80%93-databricks-etl-elt-y-cloud-%E2%80%93-remoto-con-ingl%C3%A9s-at-maxit-consulting-max-corporate-group-4500175259",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "ETL / Pipelines",
+        "Informatica / PowerCenter",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4500165570": {
+      "title": "Senior Data Engineer Azure Databricks – Migración Informatica/GCP – Remoto",
+      "company": "MaxIT Consulting - Max Corporate Group",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/senior-data-engineer-azure-databricks-%E2%80%93-migraci%C3%B3n-informatica-gcp-%E2%80%93-remoto-at-maxit-consulting-max-corporate-group-4500165570",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "ETL / Pipelines",
+        "Informatica / PowerCenter",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4500135569": {
+      "title": "Data Engineer",
+      "company": "KAIROS DIGITAL SOLUTIONS",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-at-kairos-digital-solutions-4500135569",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "AWS / Cloud",
+        "Airflow",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer",
+        "Big Data"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4501394000": {
+      "title": "Ingeniero/a de Datos Senior",
+      "company": "Intelequia",
+      "location": "Canary Islands, Spain",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-de-datos-senior-at-intelequia-4501394000",
+      "date": "2026-12-11",
+      "first_seen": "2026-12-12T03:37:08.885370+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Analytics Engineer",
         "Data Engineer"
       ],
       "portal": "LinkedIn",
