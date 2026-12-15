@@ -6742,6 +6742,26 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4501972712": {
+      "title": "GCP Data Engineer (Remoto)",
+      "company": "Bluetab, an IBM Company",
+      "location": "Colombia",
+      "url": "https://co.linkedin.com/jobs/view/gcp-data-engineer-remoto-at-bluetab-an-ibm-company-4501972712",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-15T07:53:14.581418+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Airflow",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_sde": {
@@ -11429,6 +11449,26 @@
         "ETL / Pipelines",
         "SQL / Relacional",
         "Analytics Engineer",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4501972712": {
+      "title": "GCP Data Engineer (Remoto)",
+      "company": "Bluetab, an IBM Company",
+      "location": "Colombia",
+      "url": "https://co.linkedin.com/jobs/view/gcp-data-engineer-remoto-at-bluetab-an-ibm-company-4501972712",
+      "date": "2026-12-14",
+      "first_seen": "2026-12-15T07:53:14.581418+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Airflow",
+        "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
         "Data Engineer"
       ],
       "portal": "LinkedIn",
