@@ -13,6 +13,7 @@ and delivers alerts via Gmail SMTP or guaranteed GitHub Issue assignments.
 
 import argparse
 import datetime
+import html as html_lib
 import json
 import os
 import re
@@ -180,34 +181,30 @@ def is_text_in_english(text: str) -> tuple[bool, str]:
     if not text:
         return False, ""
     clean = clean_html_text(text).lower()
-    words = re.findall(r"\b[a-záéíóúñ]{2,}\b", clean)
-    if len(words) < 15:
+    words = re.findall(r"\b[a-záéíóúñü]{2,}\b", clean)
+    if len(words) < 6:
         return False, ""
 
     es_count = sum(1 for w in words if w in SPANISH_STOPWORDS)
     en_count = sum(1 for w in words if w in ENGLISH_STOPWORDS)
 
-    # If English words heavily outweigh Spanish words
-    if en_count >= 15 and en_count > es_count * 1.5:
-        return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
-    if es_count < 5 and en_count >= 10:
-        return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
+    if len(words) >= 15:
+        if en_count >= 5 and en_count > es_count:
+            return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
+        if es_count < 5 and en_count >= 6:
+            return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
+    else:
+        if es_count == 0 and en_count >= 3:
+            return True, f"vacante redactada en inglés (palabras EN: {en_count}, ES: {es_count})"
 
     return False, ""
 
 
-# Explicit English patterns to disqualify: "english", "advanced english", "intermediate english", etc.
+# Strict patterns to exclude any job mentioning 'english', 'ingles'/'inglés' or English requirements
 EXPLICIT_ENGLISH_PATTERNS = [
     r"\benglish\b",
-    r"\b(?:nivel\s+(?:de\s+)?)?ingl[eé]s\s*[:\-–—]?\s*(?:[a-záéíóúñ]+[- /])*(?:intermedio|avanzado|alto|fluido|conversacional|profesional|c1|c2|b2|b1|b[aá]sico[- /]intermedio|biling[uü]e|excluyente|obligatorio|mandatorio|indispensable)\b",
-    r"\b(?:[a-záéíóúñ]+[- /])*(?:intermedio|avanzado|alto|fluido|conversacional|profesional|biling[uü]e)\s+(?:en\s+|de\s+)?ingl[eé]s\b",
-    r"\b(?:conocimiento|dominio|manejo|fluidez)\s+(?:del\s+|de\s+)?ingl[eé]s\b",
-    r"\bbuen\s+nivel\s+de\s+ingl[eé]s\b",
-    r"\bstrong\s+(?:written|spoken)?\s*english\b",
-    r"\benglish\s*[:\-–—]?\s*(?:[a-z]+[- /])*(?:b1|b2|c1|c2|advanced|fluent|intermediate|strong|high|proficient)\b",
-    r"\b(?:c1|c2)\s*(?:english|ingl[eé]s)\b",
-    r"\b(?:b1|b2)\s*(?:english|ingl[eé]s)\b",
-    r"\b(bilingual|biling[uü]e)\b",
+    r"\bingl[eé]s\b",
+    r"\b(?:bilingual|biling[uü]e)\b",
     r"\b(c1|c2)\s*(level|nivel)?\b",
     r"\b(b1|b2)\s*(level|nivel)\b",
     r"\bcv\s+(in\s+english|en\s+ingl[eé]s)\b",
@@ -217,21 +214,16 @@ EXPLICIT_ENGLISH_PATTERNS = [
 
 COMPILED_EXPLICIT_ENGLISH = re.compile("|".join(EXPLICIT_ENGLISH_PATTERNS), re.IGNORECASE)
 
-ENGLISH_NEGATION = re.compile(
-    r"\b(no\s+es\s+excluyente|no\s+excluyente|no\s+requerido|no\s+es\s+requisito|no\s+obligatorio|not\s+required|not\s+mandatory|no\s+indispensable)\b",
-    re.IGNORECASE
-)
-
 # Common HTML cleaner for descriptions
 def clean_html_text(text: str) -> str:
     if not text:
         return ""
-    no_html = re.sub(r"<[^>]+>", " ", text)
+    no_html = re.sub(r"<[^>]+>", " ", html_lib.unescape(text))
     return re.sub(r"\s+", " ", no_html).strip()
 
 
 def has_english_requirement_or_content(text: str) -> tuple[bool, str]:
-    """Check if text contains English requirements or is predominantly written in English."""
+    """Check if text is written in English or mentions 'english'/'ingles'/'inglés' anywhere."""
     if not text:
         return False, ""
     clean = clean_html_text(text)
@@ -241,12 +233,9 @@ def has_english_requirement_or_content(text: str) -> tuple[bool, str]:
     if is_en:
         return True, reason_en
 
-    # 2. Check explicit mention of 'english' or intermediate/advanced english
-    for m in COMPILED_EXPLICIT_ENGLISH.finditer(clean):
-        start = max(0, m.start() - 25)
-        span = clean[start:min(len(clean), m.end() + 25)]
-        if ENGLISH_NEGATION.search(span):
-            continue
+    # 2. Strictly exclude any mention of 'english' or 'ingles'/'inglés' (no negation bypass)
+    m = COMPILED_EXPLICIT_ENGLISH.search(clean)
+    if m:
         return True, f"contiene '{m.group(0)}'"
 
     return False, ""
@@ -587,7 +576,7 @@ def run_linkedin_search(bun_bin: str, query: str, location: str, remote: str = "
 
 
 def fetch_linkedin_description(bun_bin: str, job_id: str) -> str:
-    """Fetch description for a LinkedIn job ID to inspect language and tech requirements."""
+    """Fetch description for a LinkedIn job ID via CLI with HTTP guest API fallback."""
     if not job_id or not str(job_id).isdigit():
         return ""
     cmd = [bun_bin, "run", str(LINKEDIN_CLI), "detail", str(job_id), "--format", "json"]
@@ -603,10 +592,33 @@ def fetch_linkedin_description(bun_bin: str, job_id: str) -> str:
         )
         if res.returncode == 0 and res.stdout.strip():
             data = json.loads(res.stdout)
-            return data.get("description") or ""
+            desc = (data.get("description") or "").strip()
+            if desc:
+                return desc
     except Exception:
         pass
-    return ""
+
+    # Fallback: LinkedIn guest jobPosting endpoint
+    detail_url = f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}"
+    req = urllib.request.Request(
+        detail_url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept-Language": "es-ES,es;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            page_html = resp.read().decode("utf-8", errors="replace")
+            m = re.search(
+                r'<div[^>]+class="[^"]*(?:show-more-less-html__markup|description__text)[^"]*"[^>]*>(.*?)</div>',
+                page_html,
+                re.DOTALL | re.IGNORECASE,
+            )
+            raw_fragment = m.group(1) if m else page_html
+            return clean_html_text(raw_fragment)
+    except Exception:
+        return ""
 
 
 def run_getonboard_search(categories: list, keywords: list) -> list:
@@ -625,6 +637,8 @@ def run_getonboard_search(categories: list, keywords: list) -> list:
                     attrs = item.get("attributes", {})
                     # Solo vacantes 100% remotas (descartar si es híbrida o presencial)
                     if not attrs.get("remote"):
+                        continue
+                    if str(attrs.get("lang", "")).lower().startswith("en"):
                         continue
                     remote_mod = str(attrs.get("remote_modality", "")).lower()
                     if any(h in remote_mod for h in ["hybrid", "presential", "hibrid", "presenc", "semi"]):
@@ -646,12 +660,15 @@ def run_getonboard_search(categories: list, keywords: list) -> list:
                                 pass
 
                         raw_parts = [
-                            attrs.get("description"),
-                            attrs.get("functions"),
-                            attrs.get("desirable"),
                             attrs.get("description_headline"),
-                            attrs.get("projects"),
+                            attrs.get("description"),
+                            attrs.get("functions_headline"),
+                            attrs.get("functions"),
+                            attrs.get("desirable_headline"),
+                            attrs.get("desirable"),
+                            attrs.get("benefits_headline"),
                             attrs.get("benefits"),
+                            attrs.get("projects"),
                         ]
                         full_desc = " ".join(str(p) for p in raw_parts if isinstance(p, str) and p.strip())
 
@@ -761,7 +778,7 @@ def generate_html_email(new_jobs: list, today_str: str, profile_key: str) -> str
             </div>
             <div style="padding: 24px; background-color: #f1f5f9;">
                 <p style="margin: 0 0 18px 0; font-size: 15px; color: #334155;">
-                    Se encontraron <strong>{len(new_jobs)} nuevas vacantes</strong> filtradas (sin inglés excluyente) y ordenadas por compatibilidad:
+                    Se encontraron <strong>{len(new_jobs)} nuevas vacantes</strong> filtradas (100% en español, sin menciones de inglés) y ordenadas por compatibilidad:
                 </p>
                 {job_cards_html}
             </div>
@@ -915,7 +932,7 @@ def create_github_issue_digest(new_jobs: list, today_str: str, recipient: str, p
     lines = [
         f"## {p_cfg['theme_icon']} {p_cfg['name']} - {today_str}",
         "",
-        f"Hola @ebolivar1000, se encontraron **{len(new_jobs)} nuevas vacantes** filtradas (sin inglés excluyente) y ordenadas por compatibilidad con el perfil de **Everth Bolivar** ({p_cfg['subtitle']}).",
+        f"Hola @ebolivar1000, se encontraron **{len(new_jobs)} nuevas vacantes** filtradas (100% en español, sin menciones de inglés) y ordenadas por compatibilidad con el perfil de **Everth Bolivar** ({p_cfg['subtitle']}).",
         "",
         "| Calce | Posición | Empresa | Portal | Ubicación | Tecnologías |",
         "|:---:|:---|:---|:---:|:---|:---|",
@@ -1076,6 +1093,12 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
             has_eng_desc, eng_desc_term = has_english_requirement_or_content(full_text)
             if has_eng_desc:
                 print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma en descripción: '{eng_desc_term}'")
+                discarded_english_count += 1
+                continue
+        else:
+            has_eng_desc, eng_desc_term = has_english_requirement_or_content(full_text)
+            if has_eng_desc:
+                print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma: '{eng_desc_term}'")
                 discarded_english_count += 1
                 continue
 
