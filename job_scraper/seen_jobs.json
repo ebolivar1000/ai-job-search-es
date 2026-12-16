@@ -6762,6 +6762,27 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4501853431": {
+      "title": "DATA ENGINEER BIGQUERY & AIRFLOW",
+      "company": "IT Partner",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-bigquery-airflow-at-it-partner-4501853431",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-16T20:00:11.586122+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Airflow",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_sde": {
@@ -11467,6 +11488,27 @@
       "matched_skills": [
         "Airflow",
         "Python",
+        "ETL / Pipelines",
+        "SQL / Relacional",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4501853431": {
+      "title": "DATA ENGINEER BIGQUERY & AIRFLOW",
+      "company": "IT Partner",
+      "location": "Madrid, Community of Madrid, Spain",
+      "url": "https://es.linkedin.com/jobs/view/data-engineer-bigquery-airflow-at-it-partner-4501853431",
+      "date": "2026-12-15",
+      "first_seen": "2026-12-16T20:00:11.586122+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Snowflake",
+        "AWS / Cloud",
+        "Airflow",
         "ETL / Pipelines",
         "SQL / Relacional",
         "Data Engineer"
