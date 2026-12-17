@@ -39,21 +39,12 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SEEN_JOBS_FILE = REPO_ROOT / "job_scraper" / "seen_jobs.json"
 LINKEDIN_CLI = REPO_ROOT / ".agents" / "skills" / "linkedin-search" / "cli" / "src" / "cli.ts"
 
-# Geographic filters for Spanish-speaking / LATAM roles
+# Geographic filters: ONLY Argentina and LATAM / South America / Worldwide remote roles
 ALLOWED_LOCATIONS = {
     "argentina", "buenos aires", "córdoba", "cordoba", "rosario", "mendoza", "santa fe",
-    "spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
-    "mexico", "méxico", "cdmx", "guadalajara", "monterrey",
-    "colombia", "bogota", "bogotá", "medellin", "medellín", "cali",
-    "chile", "santiago",
-    "uruguay", "montevideo",
-    "peru", "perú", "lima",
-    "latin america", "latam", "américa latina", "sudamérica", "south america",
-    "ecuador", "quito", "guayaquil",
-    "costa rica", "san jose", "san josé",
-    "panama", "panamá",
-    "venezuela", "caracas",
-    "bolivia", "paraguay", "guatemala", "dominican republic", "república dominicana"
+    "tucumán", "tucuman", "la plata", "mar del plata", "salta", "neuquén", "neuquen",
+    "latin america", "latam", "latinoamérica", "latinoamerica", "américa latina", "america latina",
+    "sudamérica", "sudamerica", "south america", "worldwide", "global", "anywhere"
 }
 
 DISALLOWED_LOCATIONS = {
@@ -69,7 +60,14 @@ DISALLOWED_LOCATIONS = {
     "japan", "tokyo",
     "netherlands", "amsterdam",
     "ireland", "dublin",
-    "singapore", "new zealand", "switzerland", "sweden", "austria", "belgium", "denmark", "norway", "finland"
+    "singapore", "new zealand", "switzerland", "sweden", "austria", "belgium", "denmark", "norway", "finland",
+    "spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
+    "mexico", "méxico", "cdmx", "guadalajara", "monterrey",
+    "colombia", "bogota", "bogotá", "medellin", "medellín", "cali",
+    "chile", "santiago", "peru", "perú", "lima", "uruguay", "montevideo",
+    "ecuador", "quito", "guayaquil", "costa rica", "san jose", "san josé",
+    "panama", "panamá", "venezuela", "caracas", "bolivia", "paraguay", "guatemala",
+    "dominican republic", "república dominicana"
 }
 
 # =====================================================================
@@ -94,9 +92,11 @@ DISQUALIFIED_MODALITY_PATTERNS = [
     r"\btrabajo\s+mixto\b",
     r"\bmodalidad\s+mixta\b",
     r"\bsemi[- ]?remot[oa]\b",
+    r"\bremoto\s+temporal\b",
+    r"\btemporarily[-_ ]remote\b",
 
     # Presencial / On-site patterns (Spanish & English)
-    r"\b(presencial(?:es)?|on[- ]?site|in[- ]?person)\b",
+    r"\b(presencial(?:es)?|presencialidad|presencialmente|on[- ]?site|in[- ]?person)\b",
     r"\bmodalidad\s+presencial\b",
     r"\btrabajo\s+presencial\b",
     r"\ben\s+(?:la\s+|las\s+)?oficina(?:s)?\b",
@@ -104,7 +104,8 @@ DISQUALIFIED_MODALITY_PATTERNS = [
     r"\basistir\s+a\s+la\s+oficina\b",
     r"\bacudir\s+a\s+la\s+oficina\b",
     r"\bvisitar\s+la\s+oficina\b",
-    r"\basistencia\s+a\s+la\s+oficina\b",
+    r"\basistencia\s+a\s+(?:la\s+|las\s+)?oficina(?:s)?\b",
+    r"\btrabajo\s+en\s+oficina(?:s)?\b",
     r"\binstalaciones\s+de\s+la\s+(?:central|empresa|sede|oficina)\b",
     r"\boffice[- ]based\b",
     r"\bwork\s+from\s+office\b",
@@ -113,7 +114,7 @@ DISQUALIFIED_MODALITY_PATTERNS = [
 COMPILED_MODALITY_DISQUALIFIED = re.compile("|".join(DISQUALIFIED_MODALITY_PATTERNS), re.IGNORECASE)
 
 MODALITY_NEGATION = re.compile(
-    r"\b(no|not|nada|cero|sin|100%\s+remoto,\s*no|100%\s+remoto\s+sin)\s+(?:es\s+|d[ií]as\s+)?(h[ií]brid[oa]s?|presencial(?:es)?|hybrid|on[- ]?site|en\s+(?:la\s+)?oficina)\b",
+    r"\b(no|not|nada|cero|sin|100%\s+remoto,\s*no|100%\s+remoto\s+sin)\s+(?:es\s+|d[ií]as\s+|de\s+)?(h[ií]brid[oa]s?|presencial(?:es)?|presencialidad|presencialmente|hybrid|on[- ]?site|en\s+(?:la\s+)?oficina)\b",
     re.IGNORECASE
 )
 
@@ -145,6 +146,144 @@ def is_confirmed_remote(text: str) -> bool:
     if not text:
         return False
     return bool(REMOTE_CONFIRMATION_PATTERN.search(clean_html_text(text)))
+
+
+# =====================================================================
+# 1B. RESIDENCY FILTER: Must allow candidates residing in Argentina
+# =====================================================================
+FOREIGN_COUNTRIES_AND_CITIES = (
+    r"chile|espa[ñn]a|spain|m[eé]xico|mexico|colombia|per[uú]|peru|uruguay|ecuador|"
+    r"costa\s+rica|panam[aá]|panama|venezuela|bolivia|paraguay|guatemala|"
+    r"rep[uú]blica\s+dominicana|republica\s+dominicana|el\s+salvador|honduras|nicaragua|"
+    r"puerto\s+rico|brasil|brazil|estados\s+unidos|ee\.?\s*uu\.?|usa|united\s+states|"
+    r"canad[aá]|canada|reino\s+unido|united\s+kingdom|uni[oó]n\s+europea|union\s+europea|"
+    r"europa|europe|portugal|alemania|francia|italia|"
+    r"madrid|barcelona|valencia|sevilla|bilbao|m[aá]laga|malaga|zaragoza|"
+    r"santiago\s+de\s+chile|valpara[ií]so|valparaiso|vi[ñn]a\s+del\s+mar|"
+    r"cdmx|ciudad\s+de\s+m[eé]xico|ciudad\s+de\s+mexico|guadalajara|monterrey|quer[eé]taro|puebla|"
+    r"bogot[aá]|bogota|medell[ií]n|medellin|cali|barranquilla|cartagena|"
+    r"lima|arequipa|montevideo|quito|guayaquil|san\s+jos[eé]|san\s+jose|caracas|asunci[oó]n|asuncion|la\s+paz|santo\s+domingo"
+)
+
+FOREIGN_RESIDENCY_PATTERNS = [
+    re.compile(
+        rf"\b(?:residencia|residir|residente[s]?|residenciad[oa]s?|residiendo|radicad[oa]s?|ubicad[oa]s?|localizad[oa]s?|basad[oa]s?|domiciliad[oa]s?|domicilio|vivir|viviendo|encontrarse|reside|residing|located|based|living)\b[^.;\n]{{0,35}}\b(?:{FOREIGN_COUNTRIES_AND_CITIES})\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\b(?:{FOREIGN_COUNTRIES_AND_CITIES})\b[^.;\n]{{0,20}}\b(?:only|solamente|[uú]nicamente|unicamente|excluyente|obligatorio|residencia|residente[s]?)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\b(?:solo|s[oó]lo|solamente|[uú]nicamente|unicamente|exclusiv(?:o|a|amente)|only(?:\s+in|\s+for)?|aplicable\s+(?:solo\s+)?a|v[aá]lido\s+(?:solo\s+)?(?:en|para)|dirigido\s+a\s+residentes\s+de)\b[^.;\n]{{0,25}}\b(?:{FOREIGN_COUNTRIES_AND_CITIES})\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\b(?:100%\s+)?(?:remot[oa]|teletrabajo|home[- ]?office|remote)\s*(?:(?:en|desde|para|in|from)\s+|[-–—:/\(]\s*)?(?:{FOREIGN_COUNTRIES_AND_CITIES})\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\b(?:{FOREIGN_COUNTRIES_AND_CITIES})\s*[-–—:/\(]\s*(?:100%\s+)?(?:remot[oa]|teletrabajo|remote)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        rf"\b(?:permiso|autorizaci[oó]n|visa|derecho)\s+(?:de\s+|para\s+)?(?:trabajo|trabajar|residencia)\s+(?:en|para|vigente\s+en)\s+(?:{FOREIGN_COUNTRIES_AND_CITIES})\b",
+        re.IGNORECASE,
+    ),
+]
+
+FOREIGN_PAYROLL_PATTERN = re.compile(
+    r"\b(?:"
+    r"rut\s+(?:vigente|chileno)|c[eé]dula\s+de\s+identidad\s+chilena|residencia\s+definitiva\s+en\s+chile|fonasa|isapre|"
+    r"nie\s+(?:vigente|en\s+vigor)|dni\s+espa[ñn]ol|seguridad\s+social\s+espa[ñn]ola|alta\s+en\s+(?:la\s+)?seguridad\s+social|contrato\s+indefinido\s+en\s+espa[ñn]a|"
+    r"imss|infonavit|curp|rfc\s+activo|prestaciones\s+(?:de\s+ley|superiores\s+a\s+las\s+de\s+ley)|"
+    r"ingreso\s+a\s+planilla|en\s+planilla\s+desde|essalud|"
+    r"cesant[ií]as|caja\s+de\s+compensaci[oó]n\s+familiar|"
+    r"vale[- ]refei[cç][aã]o|vale[- ]alimenta[cç][aã]o"
+    r")\b",
+    re.IGNORECASE,
+)
+
+CLAUSE_ALLOWS_ARGENTINA = re.compile(
+    r"\b(?:argentina|latam|latinoam[eé]rica|am[eé]rica\s+latina|sudam[eé]rica|south\s+america|cualquier\s+pa[ií]s|todo\s+el\s+mundo|worldwide|anywhere)\b",
+    re.IGNORECASE,
+)
+CLAUSE_STRICT_ARGENTINA = re.compile(r"\bargentina\b", re.IGNORECASE)
+ELIGIBLE_GOB_REGIONS = {
+    "south_america", "sudamérica", "sudamerica", "latin_america", "latam",
+    "latinoamérica", "latinoamerica", "américa latina", "america latina",
+    "americas", "worldwide", "global", "anywhere", "spanish_speaking",
+}
+
+
+def _extract_clause_window(text: str, start: int, end: int) -> str:
+    left = max(text.rfind(".", 0, start), text.rfind(";", 0, start), text.rfind("\n", 0, start))
+    win_start = max(0, left + 1, start - 120)
+    right_candidates = [pos for pos in (text.find(".", end), text.find(";", end), text.find("\n", end)) if pos != -1]
+    win_end = min([len(text), end + 120] + right_candidates)
+    return text[win_start:win_end]
+
+
+def has_foreign_residency_restriction(text: str) -> tuple[bool, str]:
+    """Detect if the job restricts residency, remote work or local payroll to countries outside Argentina."""
+    if not text:
+        return False, ""
+    clean = clean_html_text(text)
+
+    for pat in FOREIGN_RESIDENCY_PATTERNS:
+        for m in pat.finditer(clean):
+            clause = _extract_clause_window(clean, m.start(), m.end())
+            if CLAUSE_ALLOWS_ARGENTINA.search(clause):
+                continue
+            return True, m.group(0)
+
+    for m in FOREIGN_PAYROLL_PATTERN.finditer(clean):
+        clause = _extract_clause_window(clean, m.start(), m.end())
+        if CLAUSE_STRICT_ARGENTINA.search(clause):
+            continue
+        return True, m.group(0)
+
+    return False, ""
+
+
+def is_gob_eligible_from_argentina(attrs: dict) -> bool:
+    """Verify that a Get on Board remote job accepts candidates residing in Argentina."""
+    remote_mod = str(attrs.get("remote_modality") or "").lower()
+    if remote_mod and remote_mod not in ("fully_remote", "remote_local"):
+        return False
+
+    tenants = (attrs.get("location_tenants") or {}).get("data") or []
+    regions = (attrs.get("location_regions") or {}).get("data") or []
+    cities = (attrs.get("location_cities") or {}).get("data") or []
+    countries = [c for c in (attrs.get("countries") or []) if isinstance(c, str) and c.strip().lower() != "remote"]
+
+    if remote_mod == "fully_remote" and not (tenants or regions or cities or countries):
+        return True
+    if not (tenants or regions or cities or countries):
+        return True
+
+    for t in tenants:
+        tid = str(t.get("id") or "").lower()
+        tname = str((t.get("attributes") or {}).get("name") or "").lower()
+        if "argentina" in tid or "argentina" in tname:
+            return True
+
+    for c in countries:
+        if "argentina" in c.lower():
+            return True
+
+    for c in cities:
+        cname = str((c.get("attributes") or {}).get("name") or "").lower()
+        if "argentina" in cname or any(ar in cname for ar in ("buenos aires", "córdoba", "cordoba", "rosario", "mendoza", "santa fe")):
+            return True
+
+    for r in regions:
+        rid = str(r.get("id") or "").lower()
+        rname = str((r.get("attributes") or {}).get("name") or "").lower()
+        if rid in ELIGIBLE_GOB_REGIONS or rname in ELIGIBLE_GOB_REGIONS:
+            return True
+
+    return False
 
 
 # =====================================================================
@@ -273,23 +412,18 @@ PROFILES = {
             {"query": "ETL Developer", "location": "Argentina", "remote": "remote"},
             {"query": "AWS Data Engineer", "location": "Argentina", "remote": "remote"},
             {"query": "Data Warehouse Engineer", "location": "Argentina", "remote": "remote"},
-            # Latinoamérica Remoto
+            {"query": "Ingeniero de Datos", "location": "Argentina", "remote": "remote"},
+            # Latinoamérica / Sudamérica Remoto
             {"query": "Senior Data Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "Data Engineer", "location": "Latin America", "remote": "remote"},
+            {"query": "Ingeniero de Datos", "location": "Latin America", "remote": "remote"},
             {"query": "Snowflake Data Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "Databricks Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "AWS Data Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "Analytics Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "ETL Developer", "location": "Latin America", "remote": "remote"},
-            # España Remoto
-            {"query": "Data Engineer", "location": "Spain", "remote": "remote"},
-            {"query": "Ingeniero de Datos", "location": "Spain", "remote": "remote"},
-            {"query": "Senior Data Engineer", "location": "Spain", "remote": "remote"},
-            # Colombia & México
-            {"query": "Data Engineer", "location": "Colombia", "remote": "remote"},
-            {"query": "Senior Data Engineer", "location": "Colombia", "remote": "remote"},
-            {"query": "Data Engineer", "location": "Mexico", "remote": "remote"},
-            {"query": "Senior Data Engineer", "location": "Mexico", "remote": "remote"},
+            {"query": "Data Engineer", "location": "South America", "remote": "remote"},
+            {"query": "Ingeniero de Datos", "location": "South America", "remote": "remote"},
         ],
         "gob_categories": ["data-science-analytics", "programming"],
         "gob_keywords": [
@@ -339,7 +473,7 @@ PROFILES = {
             {"query": "Python FastAPI", "location": "Argentina", "remote": "remote"},
             {"query": "AI Backend Engineer", "location": "Argentina", "remote": "remote"},
             {"query": "Inteligencia Artificial", "location": "Argentina", "remote": "remote"},
-            # Latinoamérica Remoto
+            # Latinoamérica / Sudamérica Remoto
             {"query": "AI Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "Agentic Engineer", "location": "Latin America", "remote": "remote"},
             {"query": "Generative AI Engineer", "location": "Latin America", "remote": "remote"},
@@ -347,16 +481,9 @@ PROFILES = {
             {"query": "AI Solutions Architect", "location": "Latin America", "remote": "remote"},
             {"query": "Python FastAPI", "location": "Latin America", "remote": "remote"},
             {"query": "AI Developer", "location": "Latin America", "remote": "remote"},
-            # España Remoto
-            {"query": "AI Engineer", "location": "Spain", "remote": "remote"},
-            {"query": "Ingeniero Inteligencia Artificial", "location": "Spain", "remote": "remote"},
-            {"query": "Generative AI", "location": "Spain", "remote": "remote"},
-            {"query": "Python FastAPI", "location": "Spain", "remote": "remote"},
-            # Colombia & México
-            {"query": "AI Engineer", "location": "Colombia", "remote": "remote"},
-            {"query": "Generative AI", "location": "Colombia", "remote": "remote"},
-            {"query": "AI Engineer", "location": "Mexico", "remote": "remote"},
-            {"query": "Generative AI", "location": "Mexico", "remote": "remote"},
+            {"query": "Ingeniero Inteligencia Artificial", "location": "Latin America", "remote": "remote"},
+            {"query": "AI Engineer", "location": "South America", "remote": "remote"},
+            {"query": "Python FastAPI", "location": "South America", "remote": "remote"},
         ],
         "gob_categories": ["machine-learning-ai", "programming", "data-science-analytics"],
         "gob_keywords": [
@@ -420,6 +547,11 @@ def score_and_enrich_job(job: dict, profile_key: str) -> tuple[int, str, list[st
     # Disqualification if English content or English requirement
     has_eng, _ = has_english_requirement_or_content(text)
     if has_eng:
+        return 10, "BAJO", []
+
+    # Disqualification if residency restricted outside Argentina
+    has_res, _ = has_foreign_residency_restriction(text)
+    if has_res:
         return 10, "BAJO", []
 
     # Disqualification / heavy penalty for junior or completely unrelated stacks
@@ -628,20 +760,20 @@ def run_getonboard_search(categories: list, keywords: list) -> list:
     headers = {"User-Agent": "AIJobSearch/2.0 (+https://github.com/ebolivar1000/ai-job-search-es)"}
 
     for cat in categories:
-        url = f"https://www.getonbrd.com/api/v0/categories/{cat}/jobs?per_page=50&expand[]=company"
+        url = (
+            f"https://www.getonbrd.com/api/v0/categories/{cat}/jobs?per_page=50"
+            f"&expand[]=company&expand[]=location_tenants&expand[]=location_regions&expand[]=location_cities"
+        )
         req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=12) as response:
                 payload = json.loads(response.read().decode("utf-8", errors="replace"))
                 for item in payload.get("data", []):
                     attrs = item.get("attributes", {})
-                    # Solo vacantes 100% remotas (descartar si es híbrida o presencial)
-                    if not attrs.get("remote"):
+                    # Solo vacantes 100% remotas elegibles desde Argentina
+                    if not attrs.get("remote") or not is_gob_eligible_from_argentina(attrs):
                         continue
                     if str(attrs.get("lang", "")).lower().startswith("en"):
-                        continue
-                    remote_mod = str(attrs.get("remote_modality", "")).lower()
-                    if any(h in remote_mod for h in ["hybrid", "presential", "hibrid", "presenc", "semi"]):
                         continue
 
                     title = attrs.get("title", "")
@@ -778,7 +910,7 @@ def generate_html_email(new_jobs: list, today_str: str, profile_key: str) -> str
             </div>
             <div style="padding: 24px; background-color: #f1f5f9;">
                 <p style="margin: 0 0 18px 0; font-size: 15px; color: #334155;">
-                    Se encontraron <strong>{len(new_jobs)} nuevas vacantes</strong> filtradas (100% en español, sin menciones de inglés) y ordenadas por compatibilidad:
+                    Se encontraron <strong>{len(new_jobs)} nuevas vacantes</strong> filtradas (100% remoto desde Argentina, en español, sin menciones de inglés) y ordenadas por compatibilidad:
                 </p>
                 {job_cards_html}
             </div>
@@ -932,7 +1064,7 @@ def create_github_issue_digest(new_jobs: list, today_str: str, recipient: str, p
     lines = [
         f"## {p_cfg['theme_icon']} {p_cfg['name']} - {today_str}",
         "",
-        f"Hola @ebolivar1000, se encontraron **{len(new_jobs)} nuevas vacantes** filtradas (100% en español, sin menciones de inglés) y ordenadas por compatibilidad con el perfil de **Everth Bolivar** ({p_cfg['subtitle']}).",
+        f"Hola @ebolivar1000, se encontraron **{len(new_jobs)} nuevas vacantes** filtradas (100% remoto desde Argentina, en español, sin menciones de inglés) y ordenadas por compatibilidad con el perfil de **Everth Bolivar** ({p_cfg['subtitle']}).",
         "",
         "| Calce | Posición | Empresa | Portal | Ubicación | Tecnologías |",
         "|:---:|:---|:---|:---:|:---|:---|",
@@ -1041,6 +1173,7 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
     today_str = datetime.date.today().strftime("%d/%m/%Y")
     discarded_english_count = 0
     discarded_modality_count = 0
+    discarded_residency_count = 0
 
     for j in all_found:
         url = j.get("url", "").rstrip("/")
@@ -1063,6 +1196,13 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
         if has_eng_basic:
             print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma: '{eng_basic_term}'")
             discarded_english_count += 1
+            continue
+
+        # 2B. Filtro rápido de residencia fuera de Argentina en título y datos básicos
+        has_res_basic, res_basic_term = has_foreign_residency_restriction(basic_text)
+        if has_res_basic:
+            print(f"[FILTRO RESIDENCIA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por restricción: '{res_basic_term}'")
+            discarded_residency_count += 1
             continue
 
         # 3. Si no tiene descripción (LinkedIn) y parece vacante prometedora, consultar detalle
@@ -1095,11 +1235,23 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
                 print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma en descripción: '{eng_desc_term}'")
                 discarded_english_count += 1
                 continue
+
+            # 7. Filtro profundo de residencia fuera de Argentina en descripción
+            has_res_desc, res_desc_term = has_foreign_residency_restriction(full_text)
+            if has_res_desc:
+                print(f"[FILTRO RESIDENCIA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por restricción en descripción: '{res_desc_term}'")
+                discarded_residency_count += 1
+                continue
         else:
             has_eng_desc, eng_desc_term = has_english_requirement_or_content(full_text)
             if has_eng_desc:
                 print(f"[FILTRO IDIOMA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por idioma: '{eng_desc_term}'")
                 discarded_english_count += 1
+                continue
+            has_res_desc, res_desc_term = has_foreign_residency_restriction(full_text)
+            if has_res_desc:
+                print(f"[FILTRO RESIDENCIA - {profile_key.upper()}] Descartada '{j.get('title')}' ({j.get('company')}) por restricción: '{res_desc_term}'")
+                discarded_residency_count += 1
                 continue
 
         # Puntuar la vacante según el perfil activo
@@ -1138,7 +1290,8 @@ def execute_profile_search(profile_key: str, bun_bin: str, seen_dict: dict, dry_
 
     print(f"[INFO] [{profile_key.upper()}] Vacantes descartadas por modalidad híbrida/presencial: {discarded_modality_count}")
     print(f"[INFO] [{profile_key.upper()}] Vacantes descartadas por idioma (inglés / no español): {discarded_english_count}")
-    print(f"[INFO] [{profile_key.upper()}] Nuevas vacantes 100% remotas en español encontradas: {len(new_jobs)}")
+    print(f"[INFO] [{profile_key.upper()}] Vacantes descartadas por residencia fuera de Argentina: {discarded_residency_count}")
+    print(f"[INFO] [{profile_key.upper()}] Nuevas vacantes 100% remotas desde Argentina encontradas: {len(new_jobs)}")
 
     if new_jobs:
         # 1. Guardar archivo HTML local
