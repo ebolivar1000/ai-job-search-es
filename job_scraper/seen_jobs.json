@@ -6783,6 +6783,44 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "gob_technical-lead-ia-cloud-aws-arquitectura-desarrollo-coyanservices-remote-e325": {
+      "title": "Technical Lead IA (Cloud AWS, Arquitectura & Desarrollo)",
+      "company": "CoyanServices",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/technical-lead-ia-cloud-aws-arquitectura-desarrollo-coyanservices-remote-e325",
+      "date": "2026-12-16",
+      "first_seen": "2026-12-17T16:49:02.847731+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "FastAPI & Python",
+        "APIs RESTful & Backend",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "gob_data-scientist-senior-aws-sagemaker-python-coyanservices-remote-ffea": {
+      "title": "Data Scientist Senior – AWS / SageMaker / Python",
+      "company": "CoyanServices",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/data-scientist-senior-aws-sagemaker-python-coyanservices-remote-ffea",
+      "date": "2026-12-17",
+      "first_seen": "2026-12-17T16:49:02.847731+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -13662,6 +13700,44 @@
         "Cloud AWS & DevOps",
         "Bases de Datos & SQL",
         "Automatización de Procesos"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "gob_technical-lead-ia-cloud-aws-arquitectura-desarrollo-coyanservices-remote-e325": {
+      "title": "Technical Lead IA (Cloud AWS, Arquitectura & Desarrollo)",
+      "company": "CoyanServices",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/technical-lead-ia-cloud-aws-arquitectura-desarrollo-coyanservices-remote-e325",
+      "date": "2026-12-16",
+      "first_seen": "2026-12-17T16:49:02.847731+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "FastAPI & Python",
+        "APIs RESTful & Backend",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL",
+        "Automatización de Procesos"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "gob_data-scientist-senior-aws-sagemaker-python-coyanservices-remote-ffea": {
+      "title": "Data Scientist Senior – AWS / SageMaker / Python",
+      "company": "CoyanServices",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/data-scientist-senior-aws-sagemaker-python-coyanservices-remote-ffea",
+      "date": "2026-12-17",
+      "first_seen": "2026-12-17T16:49:02.847731+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "FastAPI & Python",
+        "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
       ],
       "portal": "Get on Board",
       "profile": "agentic"
