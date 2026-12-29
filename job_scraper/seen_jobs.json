@@ -6821,6 +6821,29 @@
       ],
       "portal": "Get on Board",
       "profile": "agentic"
+    },
+    "4502438075": {
+      "title": "Data Engineer Semi Senior",
+      "company": "G&F Soluciones Informáticas S.A.",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-semi-senior-at-g-f-soluciones-inform%C3%A1ticas-s-a-4502438075",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29T18:14:01.488278+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "Data Warehouse",
+        "SQL / Relacional",
+        "Data Engineer",
+        "BI / Reporting"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_sde": {
@@ -11550,6 +11573,29 @@
         "ETL / Pipelines",
         "SQL / Relacional",
         "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "4502438075": {
+      "title": "Data Engineer Semi Senior",
+      "company": "G&F Soluciones Informáticas S.A.",
+      "location": "Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-semi-senior-at-g-f-soluciones-inform%C3%A1ticas-s-a-4502438075",
+      "date": "2026-12-28",
+      "first_seen": "2026-12-29T18:14:01.488278+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "Python",
+        "ETL / Pipelines",
+        "Data Warehouse",
+        "SQL / Relacional",
+        "Data Engineer",
+        "BI / Reporting"
       ],
       "portal": "LinkedIn",
       "profile": "sde"
