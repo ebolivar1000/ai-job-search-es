@@ -6844,6 +6844,40 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4499460817": {
+      "title": "Data Engineer - Databricks & PySpark - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-databricks-pyspark-remote-latin-america-at-fullstack-4499460817",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-31T18:01:43.751269+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
+    },
+    "gob_desarrollador-full-stack-de-ia-coach-social-remote": {
+      "title": "Desarrollador Full-Stack de IA",
+      "company": "Coach social",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/desarrollador-full-stack-de-ia-coach-social-remote",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T18:05:16.527848+00:00",
+      "status": "new",
+      "fit": "bueno",
+      "fit_score": 50,
+      "matched_skills": [
+        "Bases de Datos & SQL"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -11599,6 +11633,24 @@
       ],
       "portal": "LinkedIn",
       "profile": "sde"
+    },
+    "4499460817": {
+      "title": "Data Engineer - Databricks & PySpark - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Buenos Aires, Buenos Aires Province, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/data-engineer-databricks-pyspark-remote-latin-america-at-fullstack-4499460817",
+      "date": "2026-12-29",
+      "first_seen": "2026-12-31T18:01:43.751269+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 100,
+      "matched_skills": [
+        "Databricks",
+        "Spark / PySpark",
+        "Data Engineer"
+      ],
+      "portal": "LinkedIn",
+      "profile": "sde"
     }
   },
   "seen_agentic": {
@@ -13783,6 +13835,22 @@
       "matched_skills": [
         "FastAPI & Python",
         "Cloud AWS & DevOps",
+        "Bases de Datos & SQL"
+      ],
+      "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "gob_desarrollador-full-stack-de-ia-coach-social-remote": {
+      "title": "Desarrollador Full-Stack de IA",
+      "company": "Coach social",
+      "location": "100% Remoto (LATAM / 100% Remoto)",
+      "url": "https://www.getonbrd.com/jobs/desarrollador-full-stack-de-ia-coach-social-remote",
+      "date": "2026-12-30",
+      "first_seen": "2026-12-31T18:05:16.527848+00:00",
+      "status": "new",
+      "fit": "bueno",
+      "fit_score": 50,
+      "matched_skills": [
         "Bases de Datos & SQL"
       ],
       "portal": "Get on Board",
