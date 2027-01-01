@@ -6878,6 +6878,22 @@
       ],
       "portal": "Get on Board",
       "profile": "agentic"
+    },
+    "4491770908": {
+      "title": "Principal Software Engineer - FastAPI & Vue - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Salta, Salta, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/principal-software-engineer-fastapi-vue-remote-latin-america-at-fullstack-4491770908",
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01T18:32:14.807729+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 80,
+      "matched_skills": [
+        "FastAPI & Python"
+      ],
+      "portal": "LinkedIn",
+      "profile": "agentic"
     }
   },
   "seen_sde": {
@@ -13854,6 +13870,22 @@
         "Bases de Datos & SQL"
       ],
       "portal": "Get on Board",
+      "profile": "agentic"
+    },
+    "4491770908": {
+      "title": "Principal Software Engineer - FastAPI & Vue - Remote - Latin America",
+      "company": "FullStack",
+      "location": "Salta, Salta, Argentina",
+      "url": "https://ar.linkedin.com/jobs/view/principal-software-engineer-fastapi-vue-remote-latin-america-at-fullstack-4491770908",
+      "date": "2026-12-31",
+      "first_seen": "2027-01-01T18:32:14.807729+00:00",
+      "status": "new",
+      "fit": "excelente",
+      "fit_score": 80,
+      "matched_skills": [
+        "FastAPI & Python"
+      ],
+      "portal": "LinkedIn",
       "profile": "agentic"
     }
   }
